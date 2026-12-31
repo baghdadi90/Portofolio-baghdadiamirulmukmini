@@ -1,0 +1,2667 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>baghdadiamirulmukminin - Portofolio Glassmorphism</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b1120 url('1000017907.jpg'), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='50%25' stop-color='%231e293b'/%3E%3Cstop offset='100%25' stop-color='%23090d16'/%3E%3C/linearGradient%3E%3CradialGradient id='glowA' cx='25%25' cy='30%25' r='45%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='glowB' cx='78%25' cy='70%25' r='48%25'%3E%3Cstop offset='0%25' stop-color='%23818cf8' stop-opacity='0.32'/%3E%3Cstop offset='100%25' stop-color='%23818cf8' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='1000' fill='url(%23sky)'/%3E%3Crect width='1600' height='1000' fill='url(%23glowA)'/%3E%3Crect width='1600' height='1000' fill='url(%23glowB)'/%3E%3C/svg%3E");
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        /* Lapisan gelap semi-transparan di atas foto agar teks & kartu kaca tetap kontras */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 17, 32, 0.72) 0%, rgba(11, 17, 32, 0.62) 50%, rgba(11, 17, 32, 0.82) 100%);
+            z-index: -2;
+            pointer-events: none;
+        }
+        /* Efek Gulir Halus (Smooth Scrollbar & Overscroll) */
+        html {
+            scroll-behavior: smooth;
+            overscroll-behavior-y: none;
+        }
+        /* Bola Cahaya Latar Belakang (Ambient Orbs) */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.45;
+            z-index: -1;
+            pointer-events: none;
+            animation: drift 14s ease-in-out infinite alternate;
+        }
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -35px) scale(1.12); }
+        }
+        /* Gaya Kaca Bening (Glassmorphism) */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+        .glass-strong {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), 0 0 28px rgba(56, 189, 248, 0.14);
+        }
+        /* Efek Bayangan Teks & Tombol */
+        h1, h2, h3 {
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(56, 189, 248, 0.15);
+        }
+        .btn-float, button, .nav-link, a.glass {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 16px rgba(56, 189, 248, 0.14);
+        }
+        /* Indikator Progres Scroll di Bagian Atas */
+        #scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 60;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+            transition: width 0.12s ease-out;
+            pointer-events: none;
+        }
+        /* Efek Kilau Cahaya Mengikuti Kursor (Cursor Sheen) */
+        .glass::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.18), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .glass:hover::before {
+            opacity: 1;
+        }
+        .glass > * {
+            position: relative;
+            z-index: 2;
+        }
+        /* Transisi Halaman SPA */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.32s ease, transform 0.32s ease;
+        }
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Navigasi Aktif */
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+        /* Efek Tombol Melayang (Floating Animation) */
+        @keyframes floatButton {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .btn-float {
+            animation: floatButton 3.2s ease-in-out infinite;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, opacity 0.35s ease;
+        }
+        .btn-float:hover {
+            animation-play-state: paused;
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 14px 32px rgba(56, 189, 248, 0.38);
+        }
+        .btn-float-delay {
+            animation-delay: 0.9s;
+        }
+        /* Semua Kotak Kaca (.glass) Melayang Halus */
+        .glass {
+            will-change: transform;
+            animation: floatSoft 6s ease-in-out infinite;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease;
+        }
+        .glass:hover {
+            animation-play-state: paused;
+            transform: translateY(-8px) scale(1.015);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        }
+        /* Semua Tombol & Link Navigasi Melayang Halus */
+        button, .nav-link, a.glass, a[aria-label="Chat WhatsApp"] {
+            will-change: transform;
+            animation: floatSoft 4.2s ease-in-out infinite;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease;
+        }
+        button:hover, .nav-link:hover, a.glass:hover, a[aria-label="Chat WhatsApp"]:hover {
+            animation-play-state: paused;
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 12px 26px rgba(56, 189, 248, 0.28);
+        }
+        /* Mode Hemat Gerakan / Aksesibilitas */
+        body.reduced-motion .glass,
+        body.reduced-motion .btn-float,
+        body.reduced-motion button,
+        body.reduced-motion .nav-link,
+        body.reduced-motion a.glass,
+        body.reduced-motion a[aria-label="Chat WhatsApp"],
+        body.reduced-motion .orb {
+            animation: none !important;
+            will-change: auto;
+        }
+        /* Jeda Variasi Agar Gerakan Melayang Terlihat Natural */
+        .glass:nth-child(2n), button:nth-child(2n) { animation-delay: 0.4s; animation-duration: 5.4s; }
+        .glass:nth-child(3n), button:nth-child(3n) { animation-delay: 0.9s; animation-duration: 6.2s; }
+        .glass:nth-child(4n), button:nth-child(4n) { animation-delay: 1.4s; animation-duration: 5.8s; }
+        /* Efek Menghilang Saat Scroll */
+        .scroll-hide {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .scroll-hide.is-hidden-top {
+            opacity: 0;
+            transform: translateY(-110%);
+            pointer-events: none;
+        }
+        .scroll-hide.is-hidden-bottom {
+            opacity: 0;
+            transform: translateY(120%) scale(0.85);
+            pointer-events: none;
+        }
+        /* Efek Layar Kaca Terpecah (Glass Shatter Intro - Natural) */
+        #shatter-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+        .glass-shard {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.18) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+            will-change: transform, opacity;
+            transform-style: preserve-3d;
+            transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.3s ease-out;
+        }
+        .glass-shard.shattered {
+            opacity: 0;
+        }
+        /* Efek Berserakan (Scatter Burst) Saat Menekan Tombol Hubungi Saya */
+        #scatter-burst-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .scatter-particle {
+            position: absolute;
+            border-radius: 2px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.34) 0%, rgba(56, 189, 248, 0.16) 45%, rgba(255, 255, 255, 0.08) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.58);
+            box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.35);
+            will-change: transform, opacity;
+            transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.15s cubic-bezier(0.32, 0, 0.67, 0);
+        }
+        .scatter-particle::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+            pointer-events: none;
+        }
+        .scatter-particle.burst {
+            opacity: 0;
+        }
+        /* Animasi Developer Sedang Membuat Website */
+        @keyframes devFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes devTypeBar {
+            0%, 100% { transform: scaleX(0.35); opacity: 0.65; }
+            50% { transform: scaleX(1); opacity: 1; }
+        }
+        @keyframes devCursorBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        @keyframes devWireframeBuild {
+            0% { opacity: 0.25; transform: translateY(6px) scale(0.97); }
+            50% { opacity: 1; transform: translateY(0px) scale(1); }
+            100% { opacity: 0.85; transform: translateY(0px) scale(1); }
+        }
+        .dev-scene-float {
+            animation: devFloat 5s ease-in-out infinite;
+        }
+        .dev-code-line {
+            transform-origin: left center;
+            animation: devTypeBar 2.8s ease-in-out infinite;
+        }
+        .dev-cursor {
+            animation: devCursorBlink 1s step-end infinite;
+        }
+        /* Efek Notifikasi Hacker Mengetik Barisan Kode Saat Foto Diperbarui */
+        @keyframes hackerCaretBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .hacker-toast-active {
+            background: rgba(2, 12, 20, 0.92) !important;
+            border-color: rgba(52, 211, 153, 0.55) !important;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(16, 185, 129, 0.28) !important;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        .hacker-toast-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            text-align: left;
+            font-size: 11.5px;
+            line-height: 1.35;
+            color: #6ee7b7;
+        }
+        .hacker-toast-caret {
+            display: inline-block;
+            width: 7px;
+            height: 13px;
+            margin-left: 3px;
+            vertical-align: -2px;
+            background: #34d399;
+            box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+            animation: hackerCaretBlink 0.75s step-end infinite;
+        }
+        @keyframes hackerCharBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(-1.5deg); }
+        }
+        @keyframes hackerCharTypeArm {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(2px); }
+        }
+        .hacker-toast-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hacker-char-svg {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            animation: hackerCharBob 1.1s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.35));
+        }
+        .hacker-char-arm {
+            transform-origin: center;
+            animation: hackerCharTypeArm 0.32s ease-in-out infinite;
+        }
+        body.reduced-motion .hacker-char-svg,
+        body.reduced-motion .hacker-char-arm {
+            animation: none !important;
+        }
+        .dev-ui-block {
+            animation: devWireframeBuild 3.6s ease-in-out infinite;
+        }
+        body.reduced-motion .dev-scene-float,
+        body.reduced-motion .dev-code-line,
+        body.reduced-motion .dev-cursor,
+        body.reduced-motion .dev-ui-block {
+            animation: none !important;
+        }
+    </style>
+</head>
+<body class="selection:bg-sky-500/40 selection:text-white">
+    <!-- Indikator Progres Scroll -->
+    <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed top-24 left-1/2 -translate-x-1/2 z-[70] glass-strong px-5 py-3 rounded-2xl text-sm text-sky-200 flex items-center gap-2.5 opacity-0 pointer-events-none translate-y-2 transition-all duration-300 max-w-[92vw]">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-sky-400 shrink-0"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Overlay Kaca Terpecah Natural Saat Website Pertama Kali Dibuka -->
+    <div id="shatter-overlay" aria-hidden="true"></div>
+
+    <!-- Bola Cahaya Latar Belakang -->
+    <div class="orb w-80 h-80 bg-sky-500 top-[-60px] left-[-60px]"></div>
+    <div class="orb w-96 h-96 bg-purple-600 bottom-[-80px] right-[-80px]" style="animation-delay: -5s;"></div>
+    <div class="orb w-72 h-72 bg-emerald-400 top-[40%] left-[45%]" style="animation-delay: -9s;"></div>
+
+    <!-- Navigasi Atas (Glassmorphism + Scroll Hide) -->
+    <header id="main-header" class="scroll-hide fixed top-0 left-0 right-0 z-50 px-4 py-3">
+        <div class="max-w-7xl mx-auto glass-strong rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+            <a href="#beranda" onclick="navigateToPage('beranda'); return false;" class="flex items-center gap-2.5 text-lg sm:text-xl font-bold tracking-tight text-white">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-gem text-sm"></i>
+                </span>
+                <span class="truncate max-w-[190px] sm:max-w-none">baghdadiamirulmukminin</span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden xl:flex items-center gap-1 flex-wrap">
+                <button onclick="navigateToPage('beranda')" data-target="beranda" class="nav-link active px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Beranda</button>
+                <button onclick="navigateToPage('tentang')" data-target="tentang" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Tentang</button>
+                <button onclick="navigateToPage('pengalaman')" data-target="pengalaman" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Pengalaman</button>
+                <button onclick="navigateToPage('layanan')" data-target="layanan" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Layanan</button>
+                <button onclick="navigateToPage('proyek')" data-target="proyek" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Proyek</button>
+                <button onclick="navigateToPage('galeri')" data-target="galeri" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Galeri</button>
+                <button onclick="navigateToPage('keahlian')" data-target="keahlian" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Keahlian</button>
+                <button onclick="navigateToPage('testimoni')" data-target="testimoni" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Testimoni</button>
+                <button onclick="navigateToPage('blog')" data-target="blog" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Blog</button>
+                <button onclick="navigateToPage('faq')" data-target="faq" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">FAQ</button>
+                <button onclick="navigateToPage('kontak')" data-target="kontak" class="nav-link px-3 py-1.5 rounded-xl text-sm font-medium border border-transparent hover:bg-white/10 transition">Kontak</button>
+            </nav>
+
+            <div class="hidden xl:flex items-center gap-2">
+                <button type="button" onclick="openQuickCommandModal()" title="Cari Cepat (Ctrl/Cmd + K)" class="px-3 py-1.5 rounded-xl glass text-xs font-medium text-slate-200 hover:bg-white/15 flex items-center gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass text-sky-400"></i>
+                    <span>Cari</span>
+                    <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-slate-300">Ctrl K</kbd>
+                </button>
+                <button type="button" onclick="shareCurrentPageLink()" title="Bagikan Tautan Halaman" class="px-3 py-1.5 rounded-xl glass text-xs font-medium text-emerald-200 hover:bg-white/15 flex items-center gap-1.5">
+                    <i class="fa-solid fa-share-nodes text-emerald-400"></i>
+                    <span>Bagikan</span>
+                </button>
+                <button id="motion-toggle-btn" type="button" onclick="toggleMotionMode()" title="Mode Animasi Melayang" class="px-3 py-1.5 rounded-xl glass text-xs font-medium text-sky-200 hover:bg-white/15 flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-sparkles text-sky-400"></i>
+                    <span id="motion-label">Gerak: Aktif</span>
+                </button>
+            </div>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobile-menu-btn" aria-label="Buka Menu" class="xl:hidden w-10 h-10 rounded-xl glass flex items-center justify-center text-white hover:bg-white/20 transition">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden xl:hidden max-w-7xl mx-auto mt-2 glass-strong rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button onclick="navigateToPage('beranda')" data-target="beranda" class="nav-link active px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Beranda</button>
+            <button onclick="navigateToPage('tentang')" data-target="tentang" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Tentang</button>
+            <button onclick="navigateToPage('pengalaman')" data-target="pengalaman" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Pengalaman</button>
+            <button onclick="navigateToPage('layanan')" data-target="layanan" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Layanan</button>
+            <button onclick="navigateToPage('proyek')" data-target="proyek" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Proyek</button>
+            <button onclick="navigateToPage('galeri')" data-target="galeri" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Galeri</button>
+            <button onclick="navigateToPage('keahlian')" data-target="keahlian" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Keahlian</button>
+            <button onclick="navigateToPage('testimoni')" data-target="testimoni" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Testimoni</button>
+            <button onclick="navigateToPage('blog')" data-target="blog" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Blog</button>
+            <button onclick="navigateToPage('faq')" data-target="faq" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">FAQ</button>
+            <button onclick="navigateToPage('kontak')" data-target="kontak" class="nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-left hover:bg-white/10 transition">Kontak</button>
+            <button type="button" onclick="openQuickCommandModal()" class="px-3 py-2.5 rounded-xl glass text-xs font-medium text-slate-200 text-left flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass text-sky-400"></i>
+                <span>Cari Cepat</span>
+            </button>
+            <button type="button" onclick="shareCurrentPageLink()" class="px-3 py-2.5 rounded-xl glass text-xs font-medium text-emerald-200 text-left flex items-center gap-2">
+                <i class="fa-solid fa-share-nodes text-emerald-400"></i>
+                <span>Bagikan Link</span>
+            </button>
+            <button type="button" onclick="toggleMotionMode()" class="px-3 py-2.5 rounded-xl glass text-xs font-medium text-sky-200 text-left flex items-center gap-2">
+                <i class="fa-solid fa-wand-sparkles text-sky-400"></i>
+                <span id="motion-label-mobile">Gerak: Aktif</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama (10 Halaman Terpisah / SPA) -->
+    <main class="max-w-6xl mx-auto px-4 pt-28 pb-24 min-h-screen">
+
+        <!-- 1. BERANDA -->
+        <section id="beranda" class="page-section active">
+            <div class="glass rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm text-sky-300 font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Tersedia untuk proyek baru
+                </span>
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight mb-5">
+                    Halo, saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-emerald-300">baghdadiamirulmukminin</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
+                    Kreator Digital, Web Developer & Desainer UI/UX yang merancang pengalaman web modern dengan estetika kaca bening, performa cepat, dan interaksi responsif.
+                </p>
+
+                <!-- Animasi Developer Sedang Membuat Website -->
+                <div class="max-w-4xl mx-auto mb-9 glass rounded-3xl p-4 sm:p-6 text-left border border-white/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span class="text-slate-300 font-medium ml-1">live-builder.studio</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-medium">
+                            <i class="fa-solid fa-code mr-1"></i> Merakit Antarmuka Web
+                        </span>
+                    </div>
+
+                    <div class="grid md:grid-cols-12 gap-4 items-center">
+                        <!-- Ilustrasi SVG Developer Mengetik & Menyusun Website -->
+                        <div class="md:col-span-7 dev-scene-float">
+                            <svg viewBox="0 0 520 230" class="w-full h-auto rounded-2xl bg-slate-950/65 border border-white/10 p-2" role="img" aria-label="Animasi developer sedang membuat website">
+                                <defs>
+                                    <linearGradient id="devGradScreen" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+                                        <stop offset="100%" stop-color="#818cf8" stop-opacity="0.14" />
+                                    </linearGradient>
+                                    <linearGradient id="devGradAccent" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#38bdf8" />
+                                        <stop offset="100%" stop-color="#34d399" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Jendela Browser yang Sedang Dibangun -->
+                                <rect x="195" y="20" width="295" height="168" rx="14" fill="url(#devGradScreen)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+                                <circle cx="215" cy="36" r="4" fill="#fb7185" />
+                                <circle cx="229" cy="36" r="4" fill="#fbbf24" />
+                                <circle cx="243" cy="36" r="4" fill="#34d399" />
+                                <rect x="260" y="30" width="170" height="12" rx="6" fill="rgba(255,255,255,0.08)" />
+
+                                <!-- Blok Komponen Website yang Tersusun -->
+                                <g class="dev-ui-block" style="animation-delay: 0s;">
+                                    <rect x="212" y="54" width="260" height="24" rx="6" fill="rgba(56,189,248,0.18)" stroke="rgba(56,189,248,0.45)" />
+                                    <rect x="224" y="62" width="76" height="8" rx="4" fill="#38bdf8" />
+                                    <rect x="406" y="62" width="52" height="8" rx="4" fill="rgba(255,255,255,0.35)" />
+                                </g>
+
+                                <g class="dev-ui-block" style="animation-delay: 0.7s;">
+                                    <rect x="212" y="88" width="124" height="84" rx="8" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" />
+                                    <rect x="224" y="102" width="84" height="9" rx="4" fill="#e2e8f0" />
+                                    <rect x="224" y="118" width="98" height="6" rx="3" fill="rgba(148,163,184,0.65)" />
+                                    <rect x="224" y="130" width="72" height="6" rx="3" fill="rgba(148,163,184,0.5)" />
+                                    <rect x="224" y="146" width="66" height="16" rx="7" fill="url(#devGradAccent)" />
+                                </g>
+
+                                <g class="dev-ui-block" style="animation-delay: 1.4s;">
+                                    <rect x="348" y="88" width="124" height="39" rx="8" fill="rgba(129,140,248,0.16)" stroke="rgba(129,140,248,0.4)" />
+                                    <rect x="360" y="100" width="62" height="7" rx="3.5" fill="#c7d2fe" />
+                                    <rect x="360" y="113" width="92" height="5" rx="2.5" fill="rgba(255,255,255,0.3)" />
+
+                                    <rect x="348" y="133" width="124" height="39" rx="8" fill="rgba(52,211,153,0.15)" stroke="rgba(52,211,153,0.4)" />
+                                    <rect x="360" y="145" width="70" height="7" rx="3.5" fill="#a7f3d0" />
+                                    <rect x="360" y="158" width="84" height="5" rx="2.5" fill="rgba(255,255,255,0.3)" />
+                                </g>
+
+                                <!-- Meja & Karakter Developer -->
+                                <rect x="24" y="188" width="472" height="8" rx="4" fill="rgba(255,255,255,0.18)" />
+
+                                <!-- Karakter Developer di Sisi Kiri -->
+                                <circle cx="96" cy="82" r="22" fill="#f8fafc" />
+                                <path d="M74 78 C76 56, 116 56, 118 78 C108 72, 86 72, 74 78 Z" fill="#38bdf8" />
+                                <circle cx="90" cy="84" r="2.3" fill="#0f172a" />
+                                <circle cx="104" cy="84" r="2.3" fill="#0f172a" />
+                                <path d="M92 92 Q97 96 102 92" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round" />
+
+                                <!-- Badan & Tangan Mengetik ke Laptop -->
+                                <path d="M66 188 C68 124, 126 124, 128 188 Z" fill="#1e293b" stroke="rgba(255,255,255,0.2)" />
+                                <path d="M84 146 L124 164" stroke="#f8fafc" stroke-width="7" stroke-linecap="round" />
+                                <path d="M110 144 L138 166" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" />
+
+                                <!-- Laptop Developer -->
+                                <rect x="122" y="142" width="54" height="36" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                                <rect x="128" y="148" width="42" height="24" rx="3" fill="rgba(56,189,248,0.22)" />
+                                <rect x="114" y="178" width="68" height="7" rx="3.5" fill="#94a3b8" />
+                            </svg>
+                        </div>
+
+                        <!-- Panel Kode Langsung yang Sedang Diketik -->
+                        <div class="md:col-span-5 space-y-2.5 bg-slate-950/60 border border-white/10 rounded-2xl p-4">
+                            <p class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold">Kode Aktif</p>
+                            <div class="space-y-2 text-xs font-mono">
+                                <div class="dev-code-line h-2.5 w-4/5 rounded bg-sky-400/80" style="animation-delay: 0s;"></div>
+                                <div class="dev-code-line h-2.5 w-full rounded bg-indigo-400/75 ml-3" style="animation-delay: 0.35s;"></div>
+                                <div class="dev-code-line h-2.5 w-3/4 rounded bg-emerald-400/75 ml-6" style="animation-delay: 0.7s;"></div>
+                                <div class="dev-code-line h-2.5 w-5/6 rounded bg-purple-400/75 ml-3" style="animation-delay: 1.05s;"></div>
+                                <div class="flex items-center gap-1.5 pt-1 text-slate-300">
+                                    <span class="text-emerald-300">&lt;GlassPortfolio /&gt;</span>
+                                    <span class="dev-cursor inline-block w-2 h-4 bg-sky-400 rounded-sm"></span>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 pt-1">Menyusun tata letak kaca bening, responsif, dan siap pakai.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <button onclick="navigateToPage('proyek')" class="btn-float px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group"></i> Lihat Karya
+                    </button>
+                    <button id="hero-contact-btn" onclick="triggerContactScatter(event)" class="btn-float btn-float-delay px-7 py-3.5 rounded-2xl glass text-white font-semibold hover:bg-white/15 flex items-center gap-2">
+                        <i class="fa-regular fa-paper-plane"></i> Hubungi Saya
+                    </button>
+                    <button onclick="navigateToPage('layanan')" class="btn-float px-6 py-3.5 rounded-2xl glass text-emerald-300 font-semibold hover:bg-white/15 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> Estimasi Proyek
+                    </button>
+                    <button type="button" onclick="replayGlassShatter()" class="btn-float px-5 py-3.5 rounded-2xl glass text-sky-200 font-semibold hover:bg-white/15 flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Efek Kaca Pecah
+                    </button>
+                    <label for="bg-upload-input" class="btn-float cursor-pointer px-5 py-3.5 rounded-2xl glass text-amber-200 font-semibold hover:bg-white/15 flex items-center gap-2">
+                        <i class="fa-solid fa-image"></i> Ganti Foto Latar
+                    </label>
+                    <input id="bg-upload-input" type="file" accept="image/*" class="hidden">
+                </div>
+
+                <!-- Statistik Singkat -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12">
+                    <div class="glass rounded-2xl p-4">
+                        <p class="text-2xl sm:text-3xl font-bold text-sky-300">35+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Proyek Selesai</p>
+                    </div>
+                    <div class="glass rounded-2xl p-4">
+                        <p class="text-2xl sm:text-3xl font-bold text-indigo-300">4+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Tahun Pengalaman</p>
+                    </div>
+                    <div class="glass rounded-2xl p-4">
+                        <p class="text-2xl sm:text-3xl font-bold text-emerald-300">25+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Klien Puas</p>
+                    </div>
+                    <div class="glass rounded-2xl p-4">
+                        <p class="text-2xl sm:text-3xl font-bold text-purple-300">100%</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Responsif</p>
+                    </div>
+                </div>
+
+                <!-- Alur Kerja Profesional -->
+                <div class="grid sm:grid-cols-3 gap-4 mt-8 text-left">
+                    <div class="glass rounded-2xl p-5">
+                        <span class="text-xs font-semibold text-sky-300">01 • DISCOVERY</span>
+                        <h3 class="text-base font-semibold text-white mt-1 mb-1.5">Konsultasi & Perencanaan</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Pemetaan tujuan bisnis, struktur halaman, serta gaya visual yang paling sesuai dengan target audiens.</p>
+                    </div>
+                    <div class="glass rounded-2xl p-5">
+                        <span class="text-xs font-semibold text-indigo-300">02 • DESIGN & BUILD</span>
+                        <h3 class="text-base font-semibold text-white mt-1 mb-1.5">Desain Kaca & Pengembangan</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Implementasi antarmuka responsif, animasi halus, dan optimasi kecepatan muat di berbagai perangkat.</p>
+                    </div>
+                    <div class="glass rounded-2xl p-5">
+                        <span class="text-xs font-semibold text-emerald-300">03 • LAUNCH & SUPPORT</span>
+                        <h3 class="text-base font-semibold text-white mt-1 mb-1.5">Peluncuran & Pendampingan</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Pengujian menyeluruh, integrasi kontak langsung, serta panduan penggunaan setelah website rilis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TENTANG -->
+        <section id="tentang" class="page-section">
+            <div class="glass rounded-3xl p-6 sm:p-10 grid md:grid-cols-3 gap-8 items-center">
+                <div class="flex flex-col items-center">
+                    <div id="profile-photo-frame" class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl glass p-2 rotate-2 hover:rotate-0 transition duration-500 overflow-hidden relative">
+                        <img id="profile-photo-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23bg)'/%3E%3Ccircle cx='200' cy='155' r='64' fill='%2338bdf8' fill-opacity='0.28' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M88 345 C98 255, 302 255, 312 345 Z' fill='%23818cf8' fill-opacity='0.28' stroke='%23818cf8' stroke-width='3'/%3E%3Ctext x='200' y='382' text-anchor='middle' fill='%23e2e8f0' font-family='Inter,sans-serif' font-size='22' font-weight='700'%3EBM%3C/text%3E%3C/svg%3E" alt="Foto Profil baghdadiamirulmukminin" class="w-full h-full object-cover rounded-2xl transition-transform duration-200" style="object-position: 50% 50%; transform: scale(1);">
+                    </div>
+
+                    <!-- Kontrol Ganti & Atur Foto Profil -->
+                    <div id="profile-editor-controls" class="mt-4 w-full max-w-[240px] glass rounded-2xl p-3.5 space-y-3 text-left">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="profile-upload-input" class="cursor-pointer flex-1 px-3 py-2 rounded-xl bg-gradient-to-r from-sky-500/30 to-indigo-500/30 border border-sky-400/50 text-sky-100 text-xs font-semibold hover:bg-sky-500/40 flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-camera"></i> Pilih Foto Profil
+                            </label>
+                            <button type="button" onclick="resetProfilePhoto()" title="Kembalikan Foto Bawaan" class="px-2.5 py-2 rounded-xl glass text-xs text-slate-300 hover:text-white hover:bg-white/15">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                        </div>
+                        <input id="profile-upload-input" type="file" accept="image/*" class="hidden">
+
+                        <div>
+                            <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                                <span>Zoom</span>
+                                <span id="profile-zoom-label">100%</span>
+                            </div>
+                            <input id="profile-zoom-range" type="range" min="100" max="180" value="100" class="w-full accent-sky-400 cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                                <span>Posisi Vertikal</span>
+                                <span id="profile-pos-label">Tengah</span>
+                            </div>
+                            <input id="profile-pos-range" type="range" min="0" max="100" value="50" class="w-full accent-indigo-400 cursor-pointer">
+                        </div>
+                        <p id="profile-status-text" class="text-[11px] text-slate-400">Foto tersimpan otomatis di browser ini.</p>
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <h2 class="text-3xl font-bold mb-4 text-sky-300">Tentang Saya</h2>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Saya <strong>baghdadiamirulmukminin</strong>, seorang pengembang web dan desainer antarmuka yang berfokus pada pembuatan website elegan, interaktif, dan mudah digunakan di berbagai perangkat.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        Saya memadukan kode yang bersih dengan prinsip desain modern seperti <em>glassmorphism</em>, tipografi tegas, dan animasi halus agar setiap proyek memiliki karakter visual yang kuat.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-1.5 rounded-full glass text-sm"><i class="fa-solid fa-location-dot text-sky-400 mr-2"></i>Indonesia</span>
+                        <span class="px-4 py-1.5 rounded-full glass text-sm"><i class="fa-solid fa-code text-emerald-400 mr-2"></i>Full-Stack Web</span>
+                        <span class="px-4 py-1.5 rounded-full glass text-sm"><i class="fa-solid fa-palette text-purple-400 mr-2"></i>UI/UX Designer</span>
+                        <button type="button" onclick="openProfilePhotoPicker()" class="px-4 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 text-sm hover:bg-indigo-500/30 flex items-center gap-2">
+                            <i class="fa-solid fa-camera"></i> Ganti Foto Profil
+                        </button>
+                        <button type="button" onclick="downloadResumeSummary()" class="px-4 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-sm hover:bg-sky-500/30 flex items-center gap-2">
+                            <i class="fa-solid fa-file-arrow-down"></i> Unduh Ringkasan CV
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sertifikasi & Pencapaian Profesional -->
+            <div class="mt-8">
+                <h3 class="text-xl font-bold text-white mb-4">Sertifikasi & Pencapaian</h3>
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="glass rounded-2xl p-5">
+                        <span class="text-xs text-sky-300 font-medium">2025 • Sertifikasi</span>
+                        <h4 class="font-semibold text-white mt-1 mb-1">Modern Frontend & UI Architecture</h4>
+                        <p class="text-xs text-slate-300">Penguasaan tata letak responsif, aksesibilitas web, dan sistem desain komponen.</p>
+                    </div>
+                    <div class="glass rounded-2xl p-5">
+                        <span class="text-xs text-emerald-300 font-medium">2025 • Pencapaian</span>
+                        <h4 class="font-semibold text-white mt-1 mb-1">35+ Proyek Digital Tuntas</h4>
+                        <p class="text-xs text-slate-300">Menyelesaikan berbagai portofolio, landing page, dan aplikasi web tepat waktu.</p>
+                    </div>
+                    <div class="glass rounded-2xl p-5">
+                        <span class="text-xs text-purple-300 font-medium">2026 • Kualitas</span>
+                        <h4 class="font-semibold text-white mt-1 mb-1">Optimasi Performa & UX</h4>
+                        <p class="text-xs text-slate-300">Fokus pada interaksi halus, keterbacaan kontras tinggi, dan alur konversi jelas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PENGALAMAN -->
+        <section id="pengalaman" class="page-section">
+            <h2 class="text-3xl font-bold mb-6 text-center text-sky-300">Pengalaman</h2>
+            <div class="space-y-4">
+                <div class="glass rounded-2xl p-6 hover:bg-white/10 transition">
+                    <div class="flex flex-wrap justify-between gap-2 mb-2">
+                        <h3 class="text-xl font-semibold">Senior Frontend Developer</h3>
+                        <span class="px-3 py-1 rounded-full glass text-xs text-sky-300">2024 - Sekarang</span>
+                    </div>
+                    <p class="text-indigo-300 text-sm mb-2">Studio Kreatif Digital</p>
+                    <p class="text-slate-300 text-sm">Memimpin pengembangan antarmuka web interaktif berbasis HTML5, Tailwind CSS, dan JavaScript modern dengan fokus performa tinggi.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 hover:bg-white/10 transition">
+                    <div class="flex flex-wrap justify-between gap-2 mb-2">
+                        <h3 class="text-xl font-semibold">UI/UX Designer</h3>
+                        <span class="px-3 py-1 rounded-full glass text-xs text-sky-300">2022 - 2024</span>
+                    </div>
+                    <p class="text-indigo-300 text-sm mb-2">Inovasi App Nusantara</p>
+                    <p class="text-slate-300 text-sm">Merancang sistem desain, wireframe, dan prototipe interaktif untuk aplikasi web dan mobile dengan tingkat kepuasan pengguna tinggi.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 hover:bg-white/10 transition">
+                    <div class="flex flex-wrap justify-between gap-2 mb-2">
+                        <h3 class="text-xl font-semibold">Freelance Web Developer</h3>
+                        <span class="px-3 py-1 rounded-full glass text-xs text-sky-300">2021 - 2022</span>
+                    </div>
+                    <p class="text-indigo-300 text-sm mb-2">Independen</p>
+                    <p class="text-slate-300 text-sm">Membangun lebih dari 20 website portofolio, company profile, dan landing page UMKM yang responsif dan ramah SEO.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LAYANAN -->
+        <section id="layanan" class="page-section">
+            <h2 class="text-3xl font-bold mb-6 text-center text-sky-300">Layanan</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass rounded-3xl p-6 hover:-translate-y-1.5 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/20 flex items-center justify-center text-sky-300 text-xl mb-4">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Pembuatan Website</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Website portofolio, company profile, dan landing page modern dengan desain kaca bening responsif.</p>
+                </div>
+                <div class="glass rounded-3xl p-6 hover:-translate-y-1.5 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/20 flex items-center justify-center text-purple-300 text-xl mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Desain UI/UX</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Perancangan antarmuka yang intuitif, estetis, dan fokus pada kenyamanan pengunjung.</p>
+                </div>
+                <div class="glass rounded-3xl p-6 hover:-translate-y-1.5 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-emerald-300 text-xl mb-4">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Optimasi Performa</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Mempercepat waktu muat halaman dan memastikan tampilan mulus di semua ukuran layar.</p>
+                </div>
+            </div>
+
+            <!-- Kalkulator Estimasi Proyek Profesional -->
+            <div class="glass rounded-3xl p-6 sm:p-8 mt-8 max-w-4xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Kalkulator Estimasi Proyek</h3>
+                        <p class="text-xs sm:text-sm text-slate-300">Pilih jenis layanan dan fitur tambahan untuk melihat perkiraan waktu serta biaya awal.</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full glass text-xs text-emerald-300">Estimasi Instan</span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="calc-package" class="block text-xs uppercase tracking-wider text-slate-300 mb-2">Jenis Paket Website</label>
+                            <select id="calc-package" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/15 text-sm text-white focus:border-sky-400 focus:outline-none">
+                                <option value="1200000" data-days="3-5 hari" data-name="Landing Page / Portofolio">Landing Page / Portofolio (Mulai Rp 1.200.000)</option>
+                                <option value="2500000" data-days="5-8 hari" data-name="Company Profile Multi-Halaman">Company Profile Multi-Halaman (Mulai Rp 2.500.000)</option>
+                                <option value="4200000" data-days="8-14 hari" data-name="Web App / Katalog Interaktif">Web App / Katalog Interaktif (Mulai Rp 4.200.000)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-slate-300 mb-2">Fitur Tambahan</p>
+                            <div class="space-y-2 text-sm text-slate-200">
+                                <label class="flex items-center gap-2.5 cursor-pointer">
+                                    <input type="checkbox" class="calc-addon rounded accent-sky-400" value="400000" data-label="Integrasi Google Sheets">
+                                    <span>Integrasi Formulir ke Google Sheets (+Rp 400.000)</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 cursor-pointer">
+                                    <input type="checkbox" class="calc-addon rounded accent-sky-400" value="500000" data-label="Desain UI Kustom & Animasi">
+                                    <span>Desain UI Kustom & Animasi Lanjutan (+Rp 500.000)</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 cursor-pointer">
+                                    <input type="checkbox" class="calc-addon rounded accent-sky-400" value="350000" data-label="SEO Dasar & Optimasi Kecepatan">
+                                    <span>SEO Dasar & Optimasi Kecepatan (+Rp 350.000)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs text-slate-400">Perkiraan Total Estimasi</p>
+                            <p id="calc-total" class="text-2xl sm:text-3xl font-extrabold text-sky-300 mt-1">Rp 1.200.000</p>
+                            <p id="calc-timeline" class="text-xs text-emerald-300 mt-2"><i class="fa-regular fa-clock mr-1"></i>Estimasi pengerjaan: 3-5 hari kerja</p>
+                            <p class="text-[11px] text-slate-400 mt-3 leading-relaxed">Angka bersifat indikatif dan dapat disesuaikan setelah diskusi kebutuhan detail proyek.</p>
+                        </div>
+                        <button type="button" onclick="sendEstimateToWhatsApp()" class="btn-float mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm font-semibold flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Estimasi ke WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROYEK -->
+        <section id="proyek" class="page-section">
+            <h2 class="text-3xl font-bold mb-4 text-center text-sky-300">Proyek Pilihan</h2>
+            <p class="text-slate-300 text-sm text-center max-w-xl mx-auto mb-6">Klik salah satu kartu proyek untuk melihat detail fitur, teknologi yang digunakan, dan konsultasi langsung.</p>
+
+            <!-- Tombol Filter Kategori Proyek -->
+            <div id="project-filters" class="flex flex-wrap items-center justify-center gap-2 mb-7">
+                <button type="button" data-filter="all" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-500/25 border border-sky-400/50 text-sky-200 transition">Semua</button>
+                <button type="button" data-filter="Web App" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-200 hover:bg-white/15 transition">Web App</button>
+                <button type="button" data-filter="E-Commerce" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-200 hover:bg-white/15 transition">E-Commerce</button>
+                <button type="button" data-filter="Landing Page" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-200 hover:bg-white/15 transition">Landing Page</button>
+            </div>
+
+            <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div onclick="openProjectModal('saas')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('saas');}" data-category="Web App" class="project-card glass rounded-3xl overflow-hidden hover:-translate-y-1.5 transition cursor-pointer">
+                    <img src="https://placehold.co/600x360/0f172a/38bdf8?text=Dashboard+Analitik" alt="Dashboard Analitik" class="w-full h-44 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold mb-2">Dashboard Analitik SaaS</h3>
+                        <p class="text-slate-300 text-sm mb-4">Aplikasi pemantauan data real-time dengan tema gelap glassmorphism.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full glass text-xs text-sky-300">Web App</span>
+                            <span class="text-xs text-sky-300 font-medium">Detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div onclick="openProjectModal('ecommerce')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('ecommerce');}" data-category="E-Commerce" class="project-card glass rounded-3xl overflow-hidden hover:-translate-y-1.5 transition cursor-pointer">
+                    <img src="https://placehold.co/600x360/0f172a/a78bfa?text=E-Commerce+Modern" alt="E-Commerce Modern" class="w-full h-44 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold mb-2">Toko Online Minimalis</h3>
+                        <p class="text-slate-300 text-sm mb-4">Platform belanja dengan keranjang interaktif dan integrasi checkout WhatsApp.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full glass text-xs text-purple-300">E-Commerce</span>
+                            <span class="text-xs text-purple-300 font-medium">Detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div onclick="openProjectModal('landing')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('landing');}" data-category="Landing Page" class="project-card glass rounded-3xl overflow-hidden hover:-translate-y-1.5 transition cursor-pointer">
+                    <img src="https://placehold.co/600x360/0f172a/34d399?text=Landing+Page+Kreatif" alt="Landing Page Kreatif" class="w-full h-44 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold mb-2">Landing Page Agensi</h3>
+                        <p class="text-slate-300 text-sm mb-4">Halaman promosi dengan animasi scroll halus dan konversi tinggi.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full glass text-xs text-emerald-300">Landing Page</span>
+                            <span class="text-xs text-emerald-300 font-medium">Detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal Detail Proyek -->
+        <div id="project-modal" class="hidden fixed inset-0 z-[80] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeProjectModal()">
+            <div class="glass-strong rounded-3xl max-w-lg w-full p-6 sm:p-7 relative">
+                <button type="button" onclick="closeProjectModal()" aria-label="Tutup Detail Proyek" class="w-9 h-9 rounded-full glass flex items-center justify-center text-slate-300 hover:text-white absolute top-5 right-5">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modal-project-category" class="inline-block px-3 py-1 rounded-full glass text-xs text-sky-300 mb-3"></span>
+                <h3 id="modal-project-title" class="text-2xl font-bold text-white mb-3"></h3>
+                <p id="modal-project-desc" class="text-slate-300 text-sm leading-relaxed mb-4"></p>
+                <div class="mb-6">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 mb-2">Teknologi & Fitur</p>
+                    <div id="modal-project-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a id="modal-project-wa" href="#" onclick="openDirectLink(this.href, event)" target="_blank" rel="noopener noreferrer" class="btn-float px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> Tanyakan Proyek Ini
+                    </a>
+                    <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl glass text-sm text-slate-200 hover:bg-white/15">Tutup</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Pencarian & Navigasi Cepat (Ctrl/Cmd + K) -->
+        <div id="quick-command-modal" class="hidden fixed inset-0 z-[85] bg-slate-950/75 backdrop-blur-md flex items-start justify-center pt-24 p-4" onclick="if(event.target===this) closeQuickCommandModal()">
+            <div class="glass-strong rounded-3xl max-w-lg w-full p-5 sm:p-6">
+                <div class="flex items-center gap-3 border-b border-white/15 pb-3 mb-4">
+                    <i class="fa-solid fa-magnifying-glass text-sky-400"></i>
+                    <input id="quick-command-input" type="search" placeholder="Ketik nama halaman atau fitur (misal: proyek, galeri, estimasi, kontak)..." class="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none">
+                    <button type="button" onclick="closeQuickCommandModal()" aria-label="Tutup Pencarian Cepat" class="w-8 h-8 rounded-full glass flex items-center justify-center text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                </div>
+                <div id="quick-command-results" class="space-y-1.5 max-h-64 overflow-y-auto"></div>
+            </div>
+        </div>
+
+        <!-- Modal Bagikan Link ke Platform & Aplikasi Lain -->
+        <div id="share-platform-modal" class="hidden fixed inset-0 z-[87] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeShareModal()">
+            <div class="glass-strong rounded-3xl max-w-lg w-full p-6 relative">
+                <button type="button" onclick="closeShareModal()" aria-label="Tutup Modal Bagikan" class="w-9 h-9 rounded-full glass flex items-center justify-center text-slate-300 hover:text-white absolute top-5 right-5">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass text-xs text-emerald-300 mb-2">
+                    <i class="fa-solid fa-share-nodes"></i> Bagikan Tautan
+                </span>
+                <h3 class="text-xl font-bold text-white mb-1">Bagikan ke Platform atau Aplikasi Lain</h3>
+                <p id="share-modal-subtitle" class="text-xs text-slate-300 mb-4">Pilih platform tujuan atau gunakan menu berbagi aplikasi di perangkat Anda.</p>
+
+                <div class="glass rounded-2xl p-3 mb-4 flex items-center justify-between gap-2 border border-white/10">
+                    <input id="share-url-preview" type="text" readonly class="w-full bg-transparent text-xs text-sky-200 focus:outline-none truncate">
+                    <button type="button" onclick="copyShareLinkOnly()" class="px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-semibold hover:bg-sky-500/35 shrink-0 flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> Salin
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4">
+                    <button type="button" onclick="shareToPlatform('native')" class="col-span-2 sm:col-span-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-up-from-bracket"></i> Bagikan ke Aplikasi Lain (Menu Perangkat)
+                    </button>
+                    <button type="button" onclick="shareToPlatform('whatsapp')" class="px-3.5 py-2.5 rounded-2xl glass text-xs text-emerald-300 hover:bg-emerald-500/15 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i> <span>WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="shareToPlatform('telegram')" class="px-3.5 py-2.5 rounded-2xl glass text-xs text-sky-300 hover:bg-sky-500/15 flex items-center gap-2">
+                        <i class="fa-brands fa-telegram text-base"></i> <span>Telegram</span>
+                    </button>
+                    <button type="button" onclick="shareToPlatform('facebook')" class="px-3.5 py-2.5 rounded-2xl glass text-xs text-blue-300 hover:bg-blue-500/15 flex items-center gap-2">
+                        <i class="fa-brands fa-facebook text-base"></i> <span>Facebook</span>
+                    </button>
+                    <button type="button" onclick="shareToPlatform('x')" class="px-3.5 py-2.5 rounded-2xl glass text-xs text-slate-200 hover:bg-white/15 flex items-center gap-2">
+                        <i class="fa-brands fa-x-twitter text-base"></i> <span>X / Twitter</span>
+                    </button>
+                    <button type="button" onclick="shareToPlatform('linkedin')" class="px-3.5 py-2.5 rounded-2xl glass text-xs text-indigo-300 hover:bg-indigo-500/15 flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-base"></i> <span>LinkedIn</span>
+                    </button>
+                    <button type="button" onclick="shareToPlatform('email')" class="px-3.5 py-2.5 rounded-2xl glass text-xs text-amber-300 hover:bg-amber-500/15 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-base"></i> <span>Email</span>
+                    </button>
+                    <button type="button" onclick="shareToPlatform('sms')" class="col-span-2 sm:col-span-3 px-3.5 py-2.5 rounded-2xl glass text-xs text-teal-300 hover:bg-teal-500/15 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-comment-sms text-base"></i> <span>Pesan / SMS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5B. GALERI UPLOAD (Foto Pribadi, Hasil Website, Hasil Jepretan) -->
+        <section id="galeri" class="page-section">
+            <h2 class="text-3xl font-bold mb-3 text-center text-sky-300">Galeri Upload</h2>
+            <p class="text-slate-300 text-sm text-center max-w-2xl mx-auto mb-7">
+                Unggah foto pribadi, <em>screenshot</em> hasil website yang Anda buat, atau hasil jepretan lainnya ke dalam koleksi portofolio.
+            </p>
+
+            <!-- Form Upload Item Galeri -->
+            <form id="gallery-upload-form" class="glass rounded-3xl p-6 sm:p-7 max-w-3xl mx-auto mb-8 space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="gallery-title-input" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Judul / Nama Karya</label>
+                        <input id="gallery-title-input" type="text" placeholder="Contoh: Landing Page Kafe Senja / Jepretan Pantai" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-sky-400 focus:outline-none text-sm text-white placeholder:text-slate-400">
+                    </div>
+                    <div>
+                        <label for="gallery-category-select" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Kategori</label>
+                        <select id="gallery-category-select" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/85 border border-white/15 focus:border-sky-400 focus:outline-none text-sm text-white">
+                            <option value="Hasil Website">Hasil Website</option>
+                            <option value="Foto Saya">Foto Saya</option>
+                            <option value="Hasil Jepretan">Hasil Jepretan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="gallery-caption-input" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Catatan Singkat (Opsional)</label>
+                    <input id="gallery-caption-input" type="text" placeholder="Deskripsi singkat, kamera/alat, atau teknologi yang dipakai..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-sky-400 focus:outline-none text-sm text-white placeholder:text-slate-400">
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <label for="gallery-file-input" class="btn-float cursor-pointer px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Pilih & Upload Foto / Screenshot
+                    </label>
+                    <input id="gallery-file-input" type="file" accept="image/*" multiple class="hidden">
+
+                    <div class="flex items-center gap-3">
+                        <span id="gallery-count-label" class="text-xs text-slate-300">0 item tersimpan</span>
+                        <button type="button" onclick="clearGalleryItems()" class="px-3.5 py-2 rounded-xl glass text-xs text-rose-300 hover:bg-rose-500/15 flex items-center gap-1.5">
+                            <i class="fa-regular fa-trash-can"></i> Hapus Semua
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Filter Kategori Galeri -->
+            <div id="gallery-filters" class="flex flex-wrap items-center justify-center gap-2 mb-7">
+                <button type="button" data-gallery-filter="all" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-500/25 border border-sky-400/50 text-sky-200 transition">Semua</button>
+                <button type="button" data-gallery-filter="Hasil Website" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-200 hover:bg-white/15 transition">Hasil Website</button>
+                <button type="button" data-gallery-filter="Foto Saya" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-200 hover:bg-white/15 transition">Foto Saya</button>
+                <button type="button" data-gallery-filter="Hasil Jepretan" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-200 hover:bg-white/15 transition">Hasil Jepretan</button>
+            </div>
+
+            <!-- Grid Item Galeri -->
+            <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <p id="gallery-empty-state" class="hidden text-center text-sm text-slate-400 py-8">Belum ada foto atau hasil karya di kategori ini. Klik <strong>Pilih & Upload Foto / Screenshot</strong> untuk menambahkan.</p>
+        </section>
+
+        <!-- Modal Lightbox Pratinjau Foto Galeri -->
+        <div id="gallery-lightbox-modal" class="hidden fixed inset-0 z-[88] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeGalleryLightbox()">
+            <div class="glass-strong rounded-3xl max-w-3xl w-full p-5 sm:p-6 relative">
+                <button type="button" onclick="closeGalleryLightbox()" aria-label="Tutup Pratinjau Foto" class="w-9 h-9 rounded-full glass flex items-center justify-center text-slate-300 hover:text-white absolute top-4 right-4 z-10">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <img id="lightbox-img" src="" alt="Pratinjau Galeri" class="w-full max-h-[68vh] object-contain rounded-2xl bg-slate-950/60 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span id="lightbox-category" class="inline-block px-3 py-0.5 rounded-full glass text-xs text-sky-300 mb-1"></span>
+                        <h3 id="lightbox-title" class="text-lg font-bold text-white"></h3>
+                        <p id="lightbox-caption" class="text-xs text-slate-300 mt-0.5"></p>
+                    </div>
+                    <button type="button" onclick="closeGalleryLightbox()" class="px-4 py-2 rounded-xl glass text-xs text-slate-200 hover:bg-white/15">Tutup</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. KEAHLIAN -->
+        <section id="keahlian" class="page-section">
+            <div class="glass rounded-3xl p-6 sm:p-10">
+                <h2 class="text-3xl font-bold mb-6 text-center text-sky-300">Keahlian Teknis</h2>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1.5"><span>HTML5 & Tailwind CSS</span><span class="text-sky-300">95%</span></div>
+                        <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style="width: 95%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1.5"><span>JavaScript (ES6+)</span><span class="text-sky-300">90%</span></div>
+                        <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-indigo-400 to-purple-500 rounded-full" style="width: 90%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1.5"><span>UI/UX & Glassmorphism</span><span class="text-sky-300">92%</span></div>
+                        <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-400 to-sky-500 rounded-full" style="width: 92%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1.5"><span>React & Responsive Design</span><span class="text-sky-300">85%</span></div>
+                        <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-purple-400 to-pink-500 rounded-full" style="width: 85%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. TESTIMONI -->
+        <section id="testimoni" class="page-section">
+            <h2 class="text-3xl font-bold mb-6 text-center text-sky-300">Testimoni Klien</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass rounded-3xl p-6">
+                    <div class="text-amber-400 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-slate-200 italic mb-4">"Kerja sama dengan baghdadiamirulmukminin sangat menyenangkan. Tampilan website kami jadi terlihat jauh lebih mewah dan modern!"</p>
+                    <p class="font-semibold text-sky-300">Rizal Pratama</p>
+                    <p class="text-xs text-slate-400">Founder, Kreasi Lokal</p>
+                </div>
+                <div class="glass rounded-3xl p-6">
+                    <div class="text-amber-400 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-slate-200 italic mb-4">"Respons cepat, desain rapi di HP maupun laptop, serta integrasi WhatsApp langsung membantu meningkatkan pesan masuk dari pelanggan."</p>
+                    <p class="font-semibold text-sky-300">Nadia Putri</p>
+                    <p class="text-xs text-slate-400">Owner, Studio Digital</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. BLOG -->
+        <section id="blog" class="page-section">
+            <h2 class="text-3xl font-bold mb-6 text-center text-sky-300">Blog & Artikel</h2>
+            <div class="grid sm:grid-cols-2 gap-6">
+                <article class="glass rounded-3xl p-6 hover:bg-white/10 transition">
+                    <span class="text-xs text-sky-300">2026 • Desain UI</span>
+                    <h3 class="text-xl font-semibold mt-2 mb-2">Tips Membuat Efek Glassmorphism yang Nyaman Dibaca</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Kunci utama kaca bening adalah kontras teks yang jelas, nilai blur yang seimbang, dan garis tepi tipis agar elemen tetap tegas.</p>
+                </article>
+                <article class="glass rounded-3xl p-6 hover:bg-white/10 transition">
+                    <span class="text-xs text-emerald-300">2026 • Web Dev</span>
+                    <h3 class="text-xl font-semibold mt-2 mb-2">Kenapa Animasi Smooth Scroll Membuat Website Terasa Premium</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Transisi gulir yang halus memberikan pengalaman interaksi yang natural sehingga pengunjung betah menjelajahi setiap halaman.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 9. FAQ -->
+        <section id="faq" class="page-section">
+            <h2 class="text-3xl font-bold mb-6 text-center text-sky-300">Tanya Jawab (FAQ)</h2>
+            <div class="max-w-3xl mx-auto mb-5">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 text-sm"></i>
+                    <input id="faq-search-input" type="search" placeholder="Cari pertanyaan (misal: harga, responsif, waktu)..." class="w-full pl-11 pr-4 py-3 rounded-2xl glass bg-white/5 border border-white/15 focus:border-sky-400 focus:outline-none text-sm text-white placeholder:text-slate-400">
+                </div>
+            </div>
+            <div id="faq-list" class="space-y-3 max-w-3xl mx-auto">
+                <details class="faq-item glass rounded-2xl p-5 group">
+                    <summary class="font-semibold cursor-pointer flex justify-between items-center list-none">
+                        Bagaimana cara memesan jasa pembuatan website?
+                        <i class="fa-solid fa-chevron-down text-sky-300 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-slate-300 text-sm mt-3 leading-relaxed">Anda bisa langsung menghubungi saya melalui halaman Kontak atau menekan tombol WhatsApp melayang di pojok kanan bawah.</p>
+                </details>
+                <details class="faq-item glass rounded-2xl p-5 group">
+                    <summary class="font-semibold cursor-pointer flex justify-between items-center list-none">
+                        Apakah website sudah responsif di HP?
+                        <i class="fa-solid fa-chevron-down text-sky-300 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-slate-300 text-sm mt-3 leading-relaxed">Ya, semua website yang dibuat sudah dirancang adaptif agar tampil rapi di ponsel, tablet, maupun desktop.</p>
+                </details>
+                <details class="faq-item glass rounded-2xl p-5 group">
+                    <summary class="font-semibold cursor-pointer flex justify-between items-center list-none">
+                        Berapa lama waktu pengerjaan portofolio?
+                        <i class="fa-solid fa-chevron-down text-sky-300 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-slate-300 text-sm mt-3 leading-relaxed">Rata-rata 3 hingga 7 hari kerja tergantung jumlah halaman dan tingkat kerumitan fitur yang diinginkan.</p>
+                </details>
+            </div>
+            <p id="faq-empty-msg" class="hidden text-center text-sm text-slate-400 mt-4">Tidak ada pertanyaan yang cocok dengan kata kunci tersebut.</p>
+        </section>
+
+        <!-- 10. KONTAK (Terhubung Langsung ke WhatsApp) -->
+        <section id="kontak" class="page-section">
+            <div class="glass rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold mb-2 text-center text-sky-300">Hubungi Saya</h2>
+                <p class="text-slate-300 text-sm text-center mb-6">Pesan Anda akan langsung diteruskan ke WhatsApp <strong>083861158893</strong>.</p>
+                <form id="contact-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm text-slate-300 mb-1.5">Nama Lengkap</label>
+                        <input id="wa-name" type="text" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-sky-400 focus:outline-none text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-300 mb-1.5">Email</label>
+                        <input id="wa-email" type="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-sky-400 focus:outline-none text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-300 mb-1.5">Pesan</label>
+                        <textarea id="wa-message" rows="4" required placeholder="Ceritakan proyek atau kebutuhan Anda..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-sky-400 focus:outline-none text-white resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="btn-float w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-semibold shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Kirim & Hubungi Otomatis via WhatsApp
+                    </button>
+                    <p id="form-notice" class="hidden text-center text-sm text-emerald-300 mt-3"></p>
+                </form>
+
+                <!-- Riwayat Pesan Lokal -->
+                <div id="recent-messages-box" class="hidden mt-6 pt-5 border-t border-white/10">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <p class="text-xs uppercase tracking-wider text-slate-400">Riwayat Pesan Terakhir (Lokal)</p>
+                        <button type="button" onclick="clearMessageHistory()" class="text-[11px] text-rose-300 hover:underline">Hapus</button>
+                    </div>
+                    <div id="recent-messages-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+                </div>
+
+                <!-- Kartu Hubungi Otomatis -->
+                <div class="mt-6 pt-6 border-t border-white/10 text-center">
+                    <p class="text-xs text-slate-400 mb-3">Atau langsung terhubung otomatis tanpa mengisi formulir:</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="https://wa.me/6283861158893?text=Halo%20baghdadiamirulmukminin,%20saya%20ingin%20berdiskusi%20mengenai%20proyek." onclick="openDirectLink('https://wa.me/6283861158893?text=Halo%20baghdadiamirulmukminin,%20saya%20ingin%20berdiskusi%20mengenai%20proyek.', event)" target="_blank" rel="noopener noreferrer" class="glass px-4 py-2 rounded-xl text-sm text-emerald-300 hover:bg-emerald-500/20 flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp Otomatis
+                        </a>
+                        <button type="button" onclick="copyWhatsAppNumber()" class="glass px-4 py-2 rounded-xl text-sm text-teal-300 hover:bg-teal-500/20 flex items-center gap-2">
+                            <i class="fa-regular fa-copy"></i> Salin No. WA
+                        </button>
+                        <a href="https://www.instagram.com/m_algifahri01?lqvp=a2preng5YXUzbHJz" onclick="openSocialDM('ig', event)" target="_blank" rel="noopener noreferrer" class="glass px-4 py-2 rounded-xl text-sm text-pink-300 hover:bg-pink-500/20 flex items-center gap-2">
+                            <i class="fa-brands fa-instagram"></i> DM Instagram
+                        </a>
+                        <a href="https://vm.tiktok.com/ZS9m5RhdCCbUj-cKloZ/" onclick="openSocialDM('tiktok', event)" target="_blank" rel="noopener noreferrer" class="glass px-4 py-2 rounded-xl text-sm text-sky-300 hover:bg-sky-500/20 flex items-center gap-2">
+                            <i class="fa-brands fa-tiktok"></i> DM TikTok
+                        </a>
+                        <a href="mailto:baghdadiamirulmukminin7@gmail.com?subject=Halo%20baghdadiamirulmukminin&body=Halo,%20saya%20ingin%20menghubungi%20Anda." onclick="openEmailConnect(event)" class="glass px-4 py-2 rounded-xl text-sm text-amber-300 hover:bg-amber-500/20 flex items-center gap-2">
+                            <i class="fa-solid fa-envelope"></i> Email Langsung
+                        </a>
+                        <button type="button" onclick="copyEmailAddress()" class="glass px-4 py-2 rounded-xl text-sm text-indigo-300 hover:bg-indigo-500/20 flex items-center gap-2">
+                            <i class="fa-regular fa-copy"></i> Salin Email
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-2">WhatsApp: <span class="text-slate-200">083861158893</span> • Email: <span class="text-slate-200">baghdadiamirulmukminin7@gmail.com</span></p>
+                    <p id="social-status" class="hidden text-xs text-sky-300 mt-3"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-strong border-t border-white/10 py-6 px-4 text-center text-sm text-slate-400">
+        <p>&copy; 2026 <strong class="text-white">baghdadiamirulmukminin</strong>. All rights reserved.</p>
+    </footer>
+
+    <!-- Tombol Media Sosial & WhatsApp Mengambang -->
+    <button id="floating-top" type="button" onclick="scrollToTopSmooth()" aria-label="Kembali ke Atas" title="Kembali ke Atas" class="scroll-hide fixed bottom-76 right-5 z-40 w-12 h-12 rounded-full glass-strong border border-sky-400/30 text-sky-300 flex items-center justify-center shadow-lg hover:scale-110 transition">
+        <i class="fa-solid fa-arrow-up text-base"></i>
+    </button>
+    <a id="floating-email" href="mailto:baghdadiamirulmukminin7@gmail.com?subject=Halo%20baghdadiamirulmukminin" onclick="openEmailConnect(event)" aria-label="Kirim Email" class="scroll-hide fixed bottom-60 right-5 z-40 w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition">
+        <i class="fa-solid fa-envelope text-lg"></i>
+    </a>
+    <a id="floating-tt" href="https://vm.tiktok.com/ZS9m5RhdCCbUj-cKloZ/" onclick="openSocialDM('tiktok', event)" target="_blank" rel="noopener noreferrer" aria-label="DM TikTok" class="scroll-hide fixed bottom-44 right-5 z-40 w-12 h-12 rounded-full bg-slate-900/90 border border-white/20 text-white flex items-center justify-center shadow-lg hover:scale-110 transition">
+        <i class="fa-brands fa-tiktok text-lg"></i>
+    </a>
+    <a id="floating-ig" href="https://www.instagram.com/m_algifahri01?lqvp=a2preng5YXUzbHJz" onclick="openSocialDM('ig', event)" target="_blank" rel="noopener noreferrer" aria-label="DM Instagram" class="scroll-hide fixed bottom-28 right-5 z-40 w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition">
+        <i class="fa-brands fa-instagram text-xl"></i>
+    </a>
+    <a id="floating-wa" href="https://wa.me/6283861158893?text=Halo%20baghdadiamirulmukminin" onclick="openDirectLink('https://wa.me/6283861158893?text=Halo%20baghdadiamirulmukminin', event)" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp" class="scroll-hide fixed bottom-10 right-5 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 text-white flex items-center justify-center shadow-xl hover:scale-110 transition">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        let isPageSwitching = false;
+        let toastTimer = null;
+        let hackerTypingInterval = null;
+        const MESSAGE_HISTORY_KEY = 'bm_contact_history_v1';
+
+        function stopHackerTypingEffect() {
+            if (hackerTypingInterval) {
+                clearInterval(hackerTypingInterval);
+                hackerTypingInterval = null;
+            }
+            const toast = document.getElementById('toast-notification');
+            const toastIcon = document.getElementById('toast-icon');
+            if (toast) {
+                toast.classList.remove('hacker-toast-active');
+            }
+            if (toastIcon) {
+                toastIcon.className = 'fa-solid fa-circle-info text-sky-400 shrink-0';
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            stopHackerTypingEffect();
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                stopHackerTypingEffect();
+            }, 2800);
+        }
+
+        function showHackerPhotoToast(targetLabel, fileName) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            if (!toast || !toastMsg) return;
+
+            stopHackerTypingEffect();
+            toast.classList.add('hacker-toast-active');
+            if (toastIcon) {
+                toastIcon.className = 'fa-solid fa-terminal text-emerald-400 shrink-0';
+            }
+
+            const safeName = (fileName || 'image_stream.bin').slice(0, 26);
+            const codeLines = [
+                `root@glass-os:~$ mount --asset "${targetLabel}"`,
+                `[OK] decoding ${safeName} -> rgba_buffer_ready`,
+                `[SYNC] ${targetLabel} diperbarui & tersimpan lokal`
+            ];
+
+            toastMsg.innerHTML = `
+                <div class="hacker-toast-row">
+                    <svg class="hacker-char-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="4" y="4" width="56" height="56" rx="14" fill="#041812" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5" />
+                        <path d="M18 24C18 15.5 24.5 11 32 11C39.5 11 46 15.5 46 24V27H18V24Z" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
+                        <rect x="21" y="21" width="22" height="7" rx="3" fill="#020617" stroke="#6ee7b7" stroke-width="1.2" />
+                        <circle cx="27" cy="24.5" r="1.8" fill="#34d399" />
+                        <circle cx="37" cy="24.5" r="1.8" fill="#34d399" />
+                        <path d="M19 49C20 39 25 35 32 35C39 35 44 39 45 49" fill="#064e3b" stroke="#34d399" stroke-width="1.5" />
+                        <g class="hacker-char-arm">
+                            <path d="M23 43L30 47" stroke="#a7f3d0" stroke-width="2.4" stroke-linecap="round" />
+                            <path d="M41 43L34 47" stroke="#a7f3d0" stroke-width="2.4" stroke-linecap="round" />
+                        </g>
+                        <rect x="22" y="47" width="20" height="5" rx="1.5" fill="#10b981" fill-opacity="0.35" stroke="#6ee7b7" stroke-width="1" />
+                    </svg>
+                    <div class="hacker-toast-lines">
+                        <div id="hacker-line-0"></div>
+                        <div id="hacker-line-1"></div>
+                        <div id="hacker-line-2"></div>
+                    </div>
+                </div>
+            `;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            let lineIdx = 0;
+            let charIdx = 0;
+
+            const renderTypingFrame = () => {
+                for (let i = 0; i < codeLines.length; i++) {
+                    const lineEl = document.getElementById(`hacker-line-${i}`);
+                    if (!lineEl) continue;
+                    if (i < lineIdx) {
+                        lineEl.textContent = codeLines[i];
+                    } else if (i === lineIdx) {
+                        const typed = codeLines[i].slice(0, charIdx);
+                        lineEl.innerHTML = `${typed}<span class="hacker-toast-caret" aria-hidden="true"></span>`;
+                    } else {
+                        lineEl.textContent = '';
+                    }
+                }
+            };
+
+            renderTypingFrame();
+
+            hackerTypingInterval = setInterval(() => {
+                const currentLine = codeLines[lineIdx] || '';
+                if (charIdx < currentLine.length) {
+                    charIdx += 2;
+                    if (charIdx > currentLine.length) charIdx = currentLine.length;
+                    renderTypingFrame();
+                } else if (lineIdx < codeLines.length - 1) {
+                    lineIdx++;
+                    charIdx = 0;
+                    renderTypingFrame();
+                } else {
+                    renderTypingFrame();
+                    clearInterval(hackerTypingInterval);
+                    hackerTypingInterval = null;
+                }
+            }, 24);
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                stopHackerTypingEffect();
+            }, 3800);
+        }
+
+        function scrollToTopSmooth() {
+            targetScrollY = 0;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('Kembali ke bagian atas halaman');
+        }
+
+        function toggleMotionMode() {
+            const reduced = document.body.classList.toggle('reduced-motion');
+            const statusText = reduced ? 'Gerak: Hemat' : 'Gerak: Aktif';
+            const lbl = document.getElementById('motion-label');
+            const lblMob = document.getElementById('motion-label-mobile');
+            if (lbl) lbl.textContent = statusText;
+            if (lblMob) lblMob.textContent = statusText;
+            showToast(reduced ? 'Mode hemat animasi diaktifkan' : 'Animasi melayang diaktifkan');
+        }
+
+        function getActiveSharePayload() {
+            const activeSection = document.querySelector('.page-section.active');
+            const pageId = activeSection ? activeSection.id : 'beranda';
+            const pageLabel = pageId.charAt(0).toUpperCase() + pageId.slice(1);
+            const rawHref = window.location.href || '';
+            const isHttpUrl = /^https?:\/\//i.test(rawHref);
+            const shareUrl = isHttpUrl
+                ? `${window.location.origin}${window.location.pathname}#${pageId}`
+                : `https://baghdadiamirulmukminin.portfolio/#${pageId}`;
+            const shareTitle = `Portofolio baghdadiamirulmukminin - ${pageLabel}`;
+            const shareText = `Lihat halaman ${pageLabel} di portofolio baghdadiamirulmukminin:`;
+            return { pageId, pageLabel, shareUrl, shareTitle, shareText };
+        }
+
+        function openShareModal() {
+            const modal = document.getElementById('share-platform-modal');
+            const urlInput = document.getElementById('share-url-preview');
+            const subtitle = document.getElementById('share-modal-subtitle');
+            if (!modal) return;
+
+            const { pageLabel, shareUrl } = getActiveSharePayload();
+            if (urlInput) urlInput.value = shareUrl;
+            if (subtitle) subtitle.textContent = `Bagikan tautan halaman "${pageLabel}" ke platform atau aplikasi lain.`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('share-platform-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        async function copyShareLinkOnly() {
+            const { shareUrl } = getActiveSharePayload();
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(shareUrl);
+                } else {
+                    const inp = document.createElement('input');
+                    inp.value = shareUrl;
+                    document.body.appendChild(inp);
+                    inp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(inp);
+                }
+                showToast('Tautan berhasil disalin ke clipboard');
+            } catch (_) {
+                showToast(`Tautan: ${shareUrl}`);
+            }
+        }
+
+        async function shareToPlatform(platform) {
+            const { shareUrl, shareTitle, shareText } = getActiveSharePayload();
+            const encodedUrl = encodeURIComponent(shareUrl);
+            const encodedText = encodeURIComponent(`${shareText} ${shareUrl}`);
+            const encodedSubject = encodeURIComponent(shareTitle);
+
+            if (platform === 'native') {
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: shareTitle,
+                            text: shareText,
+                            url: shareUrl
+                        });
+                        showToast('Menu berbagi aplikasi dibuka');
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+                await copyShareLinkOnly();
+                showToast('Menu berbagi bawaan tidak tersedia; link disalin agar bisa ditempel ke aplikasi lain');
+                return;
+            }
+
+            let targetUrl = '';
+            switch (platform) {
+                case 'whatsapp':
+                    targetUrl = `https://wa.me/?text=${encodedText}`;
+                    break;
+                case 'telegram':
+                    targetUrl = `https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(shareText)}`;
+                    break;
+                case 'facebook':
+                    targetUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+                    break;
+                case 'x':
+                    targetUrl = `https://twitter.com/intent/tweet?text=${encodedText}`;
+                    break;
+                case 'linkedin':
+                    targetUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+                    break;
+                case 'email':
+                    targetUrl = `mailto:?subject=${encodedSubject}&body=${encodedText}`;
+                    break;
+                case 'sms':
+                    targetUrl = `sms:?body=${encodedText}`;
+                    break;
+                default:
+                    return;
+            }
+
+            if (platform === 'email' || platform === 'sms') {
+                try {
+                    window.location.href = targetUrl;
+                    showToast(`Membuka aplikasi ${platform.toUpperCase()}...`);
+                } catch (_) {
+                    await copyShareLinkOnly();
+                }
+                return;
+            }
+
+            openDirectLink(targetUrl, null);
+            showToast(`Membuka tautan berbagi ke ${platform.toUpperCase()}`);
+        }
+
+        async function shareCurrentPageLink() {
+            const { shareUrl, shareTitle, shareText } = getActiveSharePayload();
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: shareTitle,
+                        text: shareText,
+                        url: shareUrl
+                    });
+                    showToast('Tautan halaman dibagikan');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            openShareModal();
+        }
+
+        function getMessageHistory() {
+            try {
+                const raw = localStorage.getItem(MESSAGE_HISTORY_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function renderMessageHistory() {
+            const box = document.getElementById('recent-messages-box');
+            const list = document.getElementById('recent-messages-list');
+            if (!box || !list) return;
+
+            const items = getMessageHistory();
+            if (!items.length) {
+                box.classList.add('hidden');
+                list.innerHTML = '';
+                return;
+            }
+
+            box.classList.remove('hidden');
+            list.innerHTML = items.map(item => `
+                <div class="glass rounded-xl p-3 text-xs text-slate-200">
+                    <div class="flex justify-between gap-2 text-[11px] text-sky-300 mb-1">
+                        <span class="font-semibold">${item.name}</span>
+                        <span class="text-slate-400">${item.time}</span>
+                    </div>
+                    <p class="text-slate-300 line-clamp-2">${item.message}</p>
+                </div>
+            `).join('');
+        }
+
+        function saveMessageHistory(name, message) {
+            const current = getMessageHistory();
+            current.unshift({
+                name,
+                message,
+                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+            });
+            try {
+                localStorage.setItem(MESSAGE_HISTORY_KEY, JSON.stringify(current.slice(0, 5)));
+            } catch (_) {}
+            renderMessageHistory();
+        }
+
+        function clearMessageHistory() {
+            try {
+                localStorage.removeItem(MESSAGE_HISTORY_KEY);
+            } catch (_) {}
+            renderMessageHistory();
+            showToast('Riwayat pesan lokal dihapus');
+        }
+
+        const QUICK_COMMANDS = [
+            { label: 'Beranda', desc: 'Halaman utama, ringkasan statistik & alur kerja', page: 'beranda', icon: 'fa-house' },
+            { label: 'Tentang & Sertifikasi', desc: 'Profil, keahlian utama, pencapaian & unduh CV', page: 'tentang', icon: 'fa-user' },
+            { label: 'Pengalaman Kerja', desc: 'Riwayat peran frontend, UI/UX & freelance', page: 'pengalaman', icon: 'fa-briefcase' },
+            { label: 'Layanan & Kalkulator Estimasi', desc: 'Paket website, fitur tambahan & estimasi biaya', page: 'layanan', icon: 'fa-calculator' },
+            { label: 'Proyek Pilihan', desc: 'Filter kategori & modal detail proyek', page: 'proyek', icon: 'fa-layer-group' },
+            { label: 'Galeri Upload', desc: 'Upload foto pribadi, hasil website & hasil jepretan', page: 'galeri', icon: 'fa-images' },
+            { label: 'Keahlian Teknis', desc: 'Tingkat penguasaan teknologi web & desain', page: 'keahlian', icon: 'fa-code' },
+            { label: 'Testimoni Klien', desc: 'Ulasan & pengalaman kerja sama klien', page: 'testimoni', icon: 'fa-star' },
+            { label: 'Blog & Artikel', desc: 'Catatan desain glassmorphism & smooth scroll', page: 'blog', icon: 'fa-newspaper' },
+            { label: 'FAQ', desc: 'Pencarian cepat pertanyaan umum', page: 'faq', icon: 'fa-circle-question' },
+            { label: 'Kontak & Sosial Media', desc: 'Formulir WhatsApp otomatis, IG, TikTok & Email', page: 'kontak', icon: 'fa-paper-plane' }
+        ];
+
+        function openQuickCommandModal() {
+            const modal = document.getElementById('quick-command-modal');
+            const input = document.getElementById('quick-command-input');
+            if (!modal || !input) return;
+            modal.classList.remove('hidden');
+            input.value = '';
+            renderQuickCommandResults('');
+            setTimeout(() => input.focus(), 40);
+        }
+
+        function closeQuickCommandModal() {
+            const modal = document.getElementById('quick-command-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function renderQuickCommandResults(query) {
+            const container = document.getElementById('quick-command-results');
+            if (!container) return;
+            const q = (query || '').trim().toLowerCase();
+            const matches = QUICK_COMMANDS.filter(item =>
+                !q || item.label.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+            );
+
+            if (!matches.length) {
+                container.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Tidak ada halaman yang cocok.</p>';
+                return;
+            }
+
+            container.innerHTML = matches.map(item => `
+                <button type="button" onclick="navigateToPage('${item.page}'); closeQuickCommandModal();" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${item.icon} text-xs"></i>
+                    </span>
+                    <span class="min-w-0">
+                        <span class="block text-sm font-medium text-white truncate">${item.label}</span>
+                        <span class="block text-[11px] text-slate-400 truncate">${item.desc}</span>
+                    </span>
+                </button>
+            `).join('');
+        }
+
+        function runGlassShatterAnimation() {
+            if (document.body.classList.contains('reduced-motion')) return;
+            let overlay = document.getElementById('shatter-overlay');
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.id = 'shatter-overlay';
+                overlay.setAttribute('aria-hidden', 'true');
+                document.body.appendChild(overlay);
+            }
+            overlay.innerHTML = '';
+
+            const rows = 6;
+            const cols = 7;
+            const cellW = 100 / cols;
+            const cellH = 100 / rows;
+            const shards = [];
+
+            const points = [];
+            for (let r = 0; r <= rows; r++) {
+                const rowPts = [];
+                for (let c = 0; c <= cols; c++) {
+                    const jitterX = (c === 0 || c === cols) ? 0 : (Math.random() - 0.5) * cellW * 0.65;
+                    const jitterY = (r === 0 || r === rows) ? 0 : (Math.random() - 0.5) * cellH * 0.65;
+                    rowPts.push({ x: c * cellW + jitterX, y: r * cellH + jitterY });
+                }
+                points.push(rowPts);
+            }
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const pTL = points[r][c];
+                    const pTR = points[r][c + 1];
+                    const pBL = points[r + 1][c];
+                    const pBR = points[r + 1][c + 1];
+
+                    const diagFlip = Math.random() > 0.5;
+                    const triangles = diagFlip
+                        ? [[pTL, pTR, pBR], [pTL, pBR, pBL]]
+                        : [[pTL, pTR, pBL], [pTR, pBR, pBL]];
+
+                    triangles.forEach(tri => {
+                        const shard = document.createElement('div');
+                        shard.className = 'glass-shard';
+                        shard.style.inset = '0';
+                        shard.style.clipPath = `polygon(${tri[0].x}% ${tri[0].y}%, ${tri[1].x}% ${tri[1].y}%, ${tri[2].x}% ${tri[2].y}%)`;
+
+                        const cx = (tri[0].x + tri[1].x + tri[2].x) / 3;
+                        const cy = (tri[0].y + tri[1].y + tri[2].y) / 3;
+                        shard.style.transformOrigin = `${cx}% ${cy}%`;
+
+                        overlay.appendChild(shard);
+                        shards.push({ el: shard, cx, cy });
+                    });
+                }
+            }
+
+            setTimeout(() => {
+                shards.forEach(({ el, cx, cy }) => {
+                    const dx = cx - 50;
+                    const dy = cy - 50;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    const force = 120 + (100 - dist) * 1.8 + Math.random() * 140;
+                    const moveX = (dx / dist) * force + (Math.random() - 0.5) * 60;
+                    const moveY = (dy / dist) * force + 180 + Math.random() * 200;
+                    const rotZ = (Math.random() - 0.5) * 180;
+                    const rotX = (Math.random() - 0.5) * 90;
+                    const rotY = (Math.random() - 0.5) * 90;
+                    const delay = Math.min(0.28, dist * 0.004 + Math.random() * 0.08);
+
+                    el.style.transitionDelay = `${delay}s`;
+                    el.style.transform = `translate3d(${moveX}px, ${moveY}px, ${Math.random() * 160}px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${0.75 + Math.random() * 0.2})`;
+                    el.classList.add('shattered');
+                });
+
+                setTimeout(() => {
+                    overlay.remove();
+                }, 1900);
+            }, 220);
+        }
+
+        function replayGlassShatter() {
+            if (document.body.classList.contains('reduced-motion')) {
+                showToast('Nonaktifkan Mode Hemat terlebih dahulu untuk memutar ulang');
+                return;
+            }
+            showToast('Memutar ulang efek kaca pecah');
+            runGlassShatterAnimation();
+        }
+
+        function triggerContactScatter(event) {
+            const btnEl = document.getElementById('hero-contact-btn');
+            const rect = btnEl ? btnEl.getBoundingClientRect() : null;
+
+            const originX = event && typeof event.clientX === 'number' && event.clientX > 0
+                ? event.clientX
+                : rect
+                    ? rect.left + rect.width / 2
+                    : window.innerWidth / 2;
+            const originY = event && typeof event.clientY === 'number' && event.clientY > 0
+                ? event.clientY
+                : rect
+                    ? rect.top + rect.height / 2
+                    : window.innerHeight / 2;
+
+            if (!document.body.classList.contains('reduced-motion')) {
+                let burstLayer = document.getElementById('scatter-burst-layer');
+                if (!burstLayer) {
+                    burstLayer = document.createElement('div');
+                    burstLayer.id = 'scatter-burst-layer';
+                    burstLayer.setAttribute('aria-hidden', 'true');
+                    document.body.appendChild(burstLayer);
+                }
+                burstLayer.innerHTML = '';
+
+                const count = 24;
+                const particles = [];
+
+                // Pola pecahan kaca tak beraturan (segitiga & trapesium tajam asimetris)
+                const shardPolygons = [
+                    'polygon(6% 2%, 96% 18%, 68% 96%)',
+                    'polygon(2% 18%, 88% 4%, 95% 84%, 14% 98%)',
+                    'polygon(18% 0%, 100% 34%, 42% 100%, 0% 56%)',
+                    'polygon(0% 10%, 76% 0%, 100% 72%, 28% 95%)',
+                    'polygon(12% 6%, 92% 24%, 78% 94%, 4% 76%)',
+                    'polygon(34% 0%, 100% 62%, 14% 98%)'
+                ];
+
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'scatter-particle';
+
+                    const baseW = 16 + Math.random() * 34;
+                    const baseH = 14 + Math.random() * 28;
+                    const spreadX = rect ? (Math.random() - 0.5) * rect.width * 0.65 : (Math.random() - 0.5) * 80;
+                    const spreadY = rect ? (Math.random() - 0.5) * rect.height * 0.55 : (Math.random() - 0.5) * 36;
+
+                    const startX = originX + spreadX;
+                    const startY = originY + spreadY;
+
+                    el.style.width = `${baseW}px`;
+                    el.style.height = `${baseH}px`;
+                    el.style.left = `${startX - baseW / 2}px`;
+                    el.style.top = `${startY - baseH / 2}px`;
+                    el.style.clipPath = shardPolygons[i % shardPolygons.length];
+                    el.style.transformOrigin = `${25 + Math.random() * 50}% ${25 + Math.random() * 50}%`;
+
+                    burstLayer.appendChild(el);
+                    particles.push({ el, startX, startY });
+                }
+
+                requestAnimationFrame(() => {
+                    particles.forEach(({ el, startX, startY }, idx) => {
+                        // Sebaran menyamping natural diikuti tarikan gravitasi jatuh ke bawah
+                        const sideBias = ((startX - originX) * 1.4) + (Math.random() - 0.5) * 260;
+                        const upwardKick = -25 - Math.random() * 65;
+                        const gravityDrop = 150 + Math.random() * 260 + Math.max(0, (window.innerHeight - startY) * 0.18);
+
+                        const dx = sideBias + Math.sin(idx * 1.7) * 35;
+                        const dy = upwardKick + gravityDrop;
+                        const dz = (Math.random() - 0.5) * 140;
+
+                        const rotX = (Math.random() - 0.5) * 110;
+                        const rotY = (Math.random() - 0.5) * 110;
+                        const rotZ = (Math.random() - 0.5) * 145;
+                        const scale = 0.72 + Math.random() * 0.35;
+                        const delay = Math.min(0.14, Math.random() * 0.08);
+
+                        el.style.transitionDelay = `${delay}s`;
+                        el.style.transform = `translate3d(${dx}px, ${dy}px, ${dz}px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+                        el.classList.add('burst');
+                    });
+                });
+
+                setTimeout(() => {
+                    if (burstLayer && burstLayer.parentNode) {
+                        burstLayer.remove();
+                    }
+                }, 1450);
+            }
+
+            setTimeout(() => {
+                navigateToPage('kontak');
+            }, 220);
+        }
+
+        function downloadResumeSummary() {
+            const cvContent = [
+                'RINGKASAN PROFIL PROFESIONAL - baghdadiamirulmukminin',
+                'Peran: Web Developer & UI/UX Designer (Glassmorphism)',
+                'Kontak WhatsApp: 083861158893',
+                'Email: baghdadiamirulmukminin7@gmail.com',
+                'Instagram: @m_algifahri01',
+                'Keahlian Utama: HTML5, Tailwind CSS, JavaScript (ES6+), UI/UX Design, Responsive Web',
+                'Pencapaian: 35+ Proyek Selesai, 25+ Klien Puas'
+            ].join('\n');
+
+            const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Ringkasan-CV-baghdadiamirulmukminin.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Ringkasan CV berhasil diunduh');
+        }
+
+        function formatRupiah(amount) {
+            return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
+        }
+
+        function updateProjectCalculator() {
+            const pkgSelect = document.getElementById('calc-package');
+            const totalEl = document.getElementById('calc-total');
+            const timelineEl = document.getElementById('calc-timeline');
+            if (!pkgSelect || !totalEl || !timelineEl) return;
+
+            const basePrice = Number(pkgSelect.value || 0);
+            const selectedOpt = pkgSelect.options[pkgSelect.selectedIndex];
+            const baseDays = selectedOpt ? selectedOpt.dataset.days : '3-5 hari';
+
+            let addonsTotal = 0;
+            document.querySelectorAll('.calc-addon:checked').forEach(cb => {
+                addonsTotal += Number(cb.value || 0);
+            });
+
+            const grandTotal = basePrice + addonsTotal;
+            totalEl.textContent = formatRupiah(grandTotal);
+            timelineEl.innerHTML = `<i class="fa-regular fa-clock mr-1"></i>Estimasi pengerjaan: ${baseDays} kerja`;
+        }
+
+        function sendEstimateToWhatsApp() {
+            const pkgSelect = document.getElementById('calc-package');
+            const selectedOpt = pkgSelect ? pkgSelect.options[pkgSelect.selectedIndex] : null;
+            const pkgName = selectedOpt ? selectedOpt.dataset.name : 'Paket Website';
+            const addons = Array.from(document.querySelectorAll('.calc-addon:checked')).map(cb => cb.dataset.label);
+            const totalText = document.getElementById('calc-total')?.textContent || '';
+            const addonSummary = addons.length ? addons.join(', ') : 'Tidak ada fitur tambahan';
+
+            const text = encodeURIComponent(
+                `Halo baghdadiamirulmukminin, saya ingin konsultasi estimasi proyek:\n- Paket: ${pkgName}\n- Tambahan: ${addonSummary}\n- Perkiraan Estimasi: ${totalText}`
+            );
+            openDirectLink(`https://wa.me/${AUTO_WA_NUMBER}?text=${text}`, null);
+        }
+
+        // Navigasi SPA Antar Halaman dengan Transisi Halus
+        function navigateToPage(pageId, skipHashUpdate = false) {
+            if (isPageSwitching) return;
+            const target = document.getElementById(pageId);
+            if (!target) return;
+
+            const currentActive = document.querySelector('.page-section.active');
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.target === pageId);
+            });
+
+            if (!skipHashUpdate && window.location.hash !== `#${pageId}`) {
+                try {
+                    history.replaceState(null, '', `#${pageId}`);
+                } catch (_) {}
+            }
+
+            // Tutup menu mobile setelah klik
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+
+            const activateTarget = () => {
+                document.querySelectorAll('.page-section').forEach(sec => {
+                    sec.classList.remove('active');
+                });
+                target.style.display = 'block';
+                void target.offsetWidth;
+                target.classList.add('active');
+                targetScrollY = 0;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                isPageSwitching = false;
+            };
+
+            if (currentActive && currentActive !== target) {
+                isPageSwitching = true;
+                currentActive.style.opacity = '0';
+                currentActive.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    currentActive.style.opacity = '';
+                    currentActive.style.transform = '';
+                    activateTarget();
+                }, 170);
+            } else {
+                activateTarget();
+            }
+        }
+
+        // Toggle Menu Mobile
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Formulir Kontak -> Simpan ke Google Sheets & Hubungi Otomatis ke WhatsApp 083861158893
+        // Ganti URL di bawah ini dengan URL Web App Google Apps Script Anda
+        const GOOGLE_SHEETS_WEBAPP_URL = 'GANTI_DENGAN_URL_WEB_APP_GOOGLE_SHEETS_ANDA';
+        const AUTO_WA_NUMBER = '6283861158893';
+        const CONTACT_EMAIL = 'baghdadiamirulmukminin7@gmail.com';
+
+        function setSocialStatus(msg) {
+            const el = document.getElementById('social-status');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            showToast(msg);
+        }
+
+        function openWhatsAppAuto(name, email, message) {
+            const safeName = name || 'Pengunjung';
+            const safeEmail = email || '-';
+            const safeMessage = message || 'Halo baghdadiamirulmukminin, saya ingin berdiskusi mengenai proyek.';
+            const text = encodeURIComponent(
+                `Halo baghdadiamirulmukminin,\nNama: ${safeName}\nEmail: ${safeEmail}\nPesan: ${safeMessage}`
+            );
+            const waUrl = `https://wa.me/${AUTO_WA_NUMBER}?text=${text}`;
+            openDirectLink(waUrl, null);
+        }
+
+        // Navigasi tautan eksternal yang aman di browser maupun dalam iframe
+        function openDirectLink(url, event) {
+            if (event) event.preventDefault();
+            if (!url) return;
+
+            try {
+                const opened = window.open(url, '_blank', 'noopener,noreferrer');
+                if (!opened) {
+                    if (window.top && window.top !== window) {
+                        window.top.location.href = url;
+                    } else {
+                        window.location.href = url;
+                    }
+                }
+            } catch (err) {
+                console.error('Gagal membuka tautan:', err);
+                try {
+                    window.location.href = url;
+                } catch (fallbackErr) {
+                    showToast('Silakan buka tautan secara manual');
+                }
+            }
+        }
+
+        function openEmailConnect(event) {
+            if (event) event.preventDefault();
+            const subject = encodeURIComponent('Halo baghdadiamirulmukminin');
+            const body = encodeURIComponent('Halo baghdadiamirulmukminin, saya ingin berdiskusi mengenai proyek.');
+            const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+            setSocialStatus(`Membuka aplikasi email ke ${CONTACT_EMAIL}...`);
+            try {
+                window.location.href = mailtoUrl;
+            } catch (err) {
+                console.error('Gagal membuka mailto:', err);
+                setSocialStatus(`Silakan kirim email ke ${CONTACT_EMAIL}`);
+            }
+        }
+
+        async function copyEmailAddress() {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(CONTACT_EMAIL);
+                } else {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = CONTACT_EMAIL;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                }
+                setSocialStatus(`Alamat email ${CONTACT_EMAIL} berhasil disalin!`);
+            } catch (err) {
+                console.error('Gagal menyalin email:', err);
+                setSocialStatus(`Email: ${CONTACT_EMAIL}`);
+            }
+        }
+
+        async function copyWhatsAppNumber() {
+            const waDisplay = '083861158893';
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(waDisplay);
+                } else {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = waDisplay;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                }
+                setSocialStatus(`Nomor WhatsApp ${waDisplay} berhasil disalin!`);
+            } catch (err) {
+                console.error('Gagal menyalin nomor WA:', err);
+                setSocialStatus(`WhatsApp: ${waDisplay}`);
+            }
+        }
+
+        // Efek Menghilang Saat Di-scroll (Header Atas & Tombol WhatsApp/Instagram/TikTok/Email/Top Melayang)
+        let lastScrollY = window.scrollY;
+        const header = document.getElementById('main-header');
+        const floatingWa = document.getElementById('floating-wa');
+        const floatingIg = document.getElementById('floating-ig');
+        const floatingTt = document.getElementById('floating-tt');
+        const floatingEmail = document.getElementById('floating-email');
+        const floatingTop = document.getElementById('floating-top');
+        const progressBar = document.getElementById('scroll-progress-bar');
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (progressBar) {
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (currentScrollY / docHeight) * 100)) : 0;
+                progressBar.style.width = `${pct}%`;
+            }
+
+            if (currentScrollY > lastScrollY && currentScrollY > 60) {
+                header.classList.add('is-hidden-top');
+                floatingWa.classList.add('is-hidden-bottom');
+                floatingIg.classList.add('is-hidden-bottom');
+                floatingTt.classList.add('is-hidden-bottom');
+                floatingEmail.classList.add('is-hidden-bottom');
+                if (floatingTop) floatingTop.classList.add('is-hidden-bottom');
+            } else {
+                header.classList.remove('is-hidden-top');
+                floatingWa.classList.remove('is-hidden-bottom');
+                floatingIg.classList.remove('is-hidden-bottom');
+                floatingTt.classList.remove('is-hidden-bottom');
+                floatingEmail.classList.remove('is-hidden-bottom');
+                if (floatingTop) floatingTop.classList.remove('is-hidden-bottom');
+            }
+            lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
+        }, { passive: true });
+
+        // Efek Kilau Cahaya Mengikuti Kursor pada Elemen .glass
+        document.addEventListener('pointermove', (e) => {
+            document.querySelectorAll('.glass').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (e.clientX >= rect.left - 40 && e.clientX <= rect.right + 40 && e.clientY >= rect.top - 40 && e.clientY <= rect.bottom + 40) {
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    card.style.setProperty('--mouse-x', `${x}%`);
+                    card.style.setProperty('--mouse-y', `${y}%`);
+                }
+            });
+        }, { passive: true });
+
+        // Filter Kategori & Modal Detail Proyek
+        const PROJECT_DATA = {
+            saas: {
+                title: 'Dashboard Analitik SaaS',
+                category: 'Web App',
+                desc: 'Aplikasi pemantauan metrik bisnis secara real-time dengan kartu statistik kaca bening, grafik interaktif, dan tata letak responsif untuk tim manajemen.',
+                tags: ['HTML5', 'Tailwind CSS', 'Glassmorphism', 'Data UI']
+            },
+            ecommerce: {
+                title: 'Toko Online Minimalis',
+                category: 'E-Commerce',
+                desc: 'Katalog produk modern dengan navigasi ringkas, tampilan galeri bersih, serta alur pemesanan cepat yang langsung terhubung ke WhatsApp penjual.',
+                tags: ['Responsive UI', 'WhatsApp Checkout', 'Catalog Grid']
+            },
+            landing: {
+                title: 'Landing Page Agensi',
+                category: 'Landing Page',
+                desc: 'Halaman promosi berkonversi tinggi dengan hirarki visual jelas, animasi gulir halus, bagian testimoni, dan ajakan bertindak (CTA) yang terukur.',
+                tags: ['Smooth Scroll', 'Conversion Layout', 'Modern Typography']
+            }
+        };
+
+        document.querySelectorAll('.project-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.project-filter-btn').forEach(b => {
+                    const active = b === btn;
+                    b.className = active
+                        ? 'project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-500/25 border border-sky-400/50 text-sky-200 transition'
+                        : 'project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-200 hover:bg-white/15 transition';
+                });
+
+                document.querySelectorAll('.project-card').forEach(card => {
+                    const match = filter === 'all' || card.dataset.category === filter;
+                    card.style.display = match ? '' : 'none';
+                });
+                showToast(`Menampilkan proyek: ${filter === 'all' ? 'Semua' : filter}`);
+            });
+        });
+
+        function openProjectModal(key) {
+            const item = PROJECT_DATA[key];
+            if (!item) return;
+
+            document.getElementById('modal-project-category').textContent = item.category;
+            document.getElementById('modal-project-title').textContent = item.title;
+            document.getElementById('modal-project-desc').textContent = item.desc;
+
+            const tagsEl = document.getElementById('modal-project-tags');
+            tagsEl.innerHTML = '';
+            item.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 rounded-full glass text-xs text-slate-200';
+                span.textContent = tag;
+                tagsEl.appendChild(span);
+            });
+
+            const waLink = document.getElementById('modal-project-wa');
+            waLink.href = `https://wa.me/${AUTO_WA_NUMBER}?text=${encodeURIComponent(`Halo baghdadiamirulmukminin, saya tertarik dengan proyek "${item.title}" (${item.category}).`)}`;
+
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        // Pencarian Cepat di Halaman FAQ
+        const faqSearchInput = document.getElementById('faq-search-input');
+        if (faqSearchInput) {
+            faqSearchInput.addEventListener('input', () => {
+                const query = faqSearchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                document.querySelectorAll('#faq-list .faq-item').forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    const isMatch = !query || text.includes(query);
+                    item.style.display = isMatch ? '' : 'none';
+                    if (isMatch) visibleCount++;
+                });
+
+                const emptyMsg = document.getElementById('faq-empty-msg');
+                if (emptyMsg) {
+                    emptyMsg.classList.toggle('hidden', visibleCount > 0);
+                }
+            });
+        }
+
+        // Buka langsung ke halaman DM Instagram atau DM TikTok saat tombol ditekan
+        function openSocialDM(platform, event) {
+            if (event) event.preventDefault();
+
+            const igUsername = 'm_algifahri01';
+            const igDmUrl = `https://ig.me/m/${igUsername}`;
+            const igProfileUrl = `https://www.instagram.com/${igUsername}?lqvp=a2preng5YXUzbHJz`;
+
+            const tiktokDmUrl = `https://www.tiktok.com/messages?u=${igUsername}`;
+            const tiktokProfileUrl = 'https://vm.tiktok.com/ZS9m5RhdCCbUj-cKloZ/';
+
+            const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+            if (platform === 'ig') {
+                setSocialStatus('Mengalihkan ke DM Instagram @m_algifahri01...');
+                if (isMobile) {
+                    window.location.href = `instagram://user?username=${igUsername}`;
+                    setTimeout(() => {
+                        openDirectLink(igDmUrl, null);
+                    }, 400);
+                } else {
+                    const win = window.open(igDmUrl, '_blank', 'noopener,noreferrer');
+                    if (!win) {
+                        window.location.href = igProfileUrl;
+                    }
+                }
+                return;
+            }
+
+            if (platform === 'tiktok') {
+                setSocialStatus('Mengalihkan ke DM TikTok @m_algifahri01...');
+                if (isMobile) {
+                    window.location.href = `snssdk1233://user/profile/${igUsername}`;
+                    setTimeout(() => {
+                        openDirectLink(tiktokDmUrl, null);
+                    }, 400);
+                } else {
+                    const win = window.open(tiktokDmUrl, '_blank', 'noopener,noreferrer');
+                    if (!win) {
+                        window.location.href = tiktokProfileUrl;
+                    }
+                }
+            }
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalBtnHtml = submitBtn.innerHTML;
+            const name = document.getElementById('wa-name').value.trim();
+            const email = document.getElementById('wa-email').value.trim();
+            const message = document.getElementById('wa-message').value.trim();
+
+            saveMessageHistory(name, message);
+
+            const notice = document.getElementById('form-notice');
+            notice.textContent = 'Menyimpan data ke Google Sheets & menyiapkan WhatsApp...';
+            notice.classList.remove('hidden');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xl"></i> Menghubungkan...';
+
+            if (GOOGLE_SHEETS_WEBAPP_URL && !GOOGLE_SHEETS_WEBAPP_URL.startsWith('GANTI_')) {
+                try {
+                    const payload = {
+                        timestamp: new Date().toLocaleString('id-ID'),
+                        name,
+                        email,
+                        message
+                    };
+                    await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    notice.textContent = 'Data tersimpan! Menghubungi WhatsApp secara otomatis...';
+                } catch (err) {
+                    console.error('Gagal menyimpan ke Google Sheets:', err);
+                    notice.textContent = 'Tetap menghubungi WhatsApp secara otomatis...';
+                }
+            } else {
+                notice.textContent = 'Menghubungi WhatsApp secara otomatis...';
+            }
+
+            setTimeout(() => {
+                openWhatsAppAuto(name, email, message);
+                e.target.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }, 400);
+        });
+
+        // Shortcut Keyboard (Ctrl/Cmd + K untuk Cari Cepat, Escape untuk menutup modal)
+        const quickCommandInput = document.getElementById('quick-command-input');
+        if (quickCommandInput) {
+            quickCommandInput.addEventListener('input', (e) => {
+                renderQuickCommandResults(e.target.value);
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                const cmdModal = document.getElementById('quick-command-modal');
+                if (cmdModal && !cmdModal.classList.contains('hidden')) {
+                    closeQuickCommandModal();
+                } else {
+                    openQuickCommandModal();
+                }
+                return;
+            }
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeQuickCommandModal();
+                closeShareModal();
+            }
+        });
+
+        // Inisialisasi Saat Halaman Dimuat
+        window.addEventListener('load', () => {
+            renderMessageHistory();
+
+            // Fitur Galeri Upload (Foto Saya, Hasil Website, Hasil Jepretan)
+            const GALLERY_STORAGE_KEY = 'bm_custom_gallery_v1';
+            const galleryFileInput = document.getElementById('gallery-file-input');
+            const galleryTitleInput = document.getElementById('gallery-title-input');
+            const galleryCategorySelect = document.getElementById('gallery-category-select');
+            const galleryCaptionInput = document.getElementById('gallery-caption-input');
+            const galleryGrid = document.getElementById('gallery-grid');
+            const galleryEmptyState = document.getElementById('gallery-empty-state');
+            const galleryCountLabel = document.getElementById('gallery-count-label');
+
+            const DEFAULT_GALLERY_ITEMS = [
+                {
+                    id: 'sample-web-1',
+                    title: 'Cuplikan Hasil Website Glassmorphism',
+                    category: 'Hasil Website',
+                    caption: 'Contoh tampilan antarmuka web modern responsif.',
+                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e1b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23g1)'/%3E%3Crect x='56' y='46' width='528' height='308' rx='20' fill='rgba(255,255,255,0.08)' stroke='rgba(56,189,248,0.45)' stroke-width='2'/%3E%3Crect x='84' y='76' width='220' height='18' rx='8' fill='%2338bdf8' fill-opacity='0.75'/%3E%3Crect x='84' y='112' width='472' height='110' rx='14' fill='rgba(255,255,255,0.06)'/%3E%3Crect x='84' y='242' width='146' height='84' rx='12' fill='rgba(129,140,248,0.22)'/%3E%3Crect x='246' y='242' width='146' height='84' rx='12' fill='rgba(52,211,153,0.22)'/%3E%3Crect x='408' y='242' width='148' height='84' rx='12' fill='rgba(56,189,148,0.22)'/%3E%3C/svg%3E"
+                },
+                {
+                    id: 'sample-photo-2',
+                    title: 'Contoh Jepretan & Dokumentasi',
+                    category: 'Hasil Jepretan',
+                    caption: 'Ganti atau hapus item ini kapan saja dengan foto hasil jepretan Anda.',
+                    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23042f2e'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23g2)'/%3E%3Ccircle cx='470' cy='125' r='44' fill='%2334d399' fill-opacity='0.35'/%3E%3Cpath d='M0 320 Q180 210 340 295 T640 250 L640 400 L0 400 Z' fill='%2310b981' fill-opacity='0.25'/%3E%3Ctext x='320' y='205' text-anchor='middle' fill='%23a7f3d0' font-family='Inter,sans-serif' font-size='22' font-weight='700'%3EHASIL JEPRETAN %26 FOTO%3C/text%3E%3C/svg%3E"
+                }
+            ];
+
+            let galleryItems = [];
+            let activeGalleryFilter = 'all';
+
+            function escapeHtmlText(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function loadGalleryItems() {
+                try {
+                    const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
+                    if (raw !== null) {
+                        const parsed = JSON.parse(raw);
+                        galleryItems = Array.isArray(parsed) ? parsed : [];
+                        return;
+                    }
+                } catch (_) {}
+                galleryItems = DEFAULT_GALLERY_ITEMS.slice();
+            }
+
+            function saveGalleryItems() {
+                try {
+                    localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryItems));
+                } catch (_) {
+                    showToast('Item tampil untuk sesi ini (ukuran file besar)');
+                }
+            }
+
+            window.openGalleryLightbox = function(itemId) {
+                const item = galleryItems.find(x => x.id === itemId);
+                const modal = document.getElementById('gallery-lightbox-modal');
+                const img = document.getElementById('lightbox-img');
+                const cat = document.getElementById('lightbox-category');
+                const title = document.getElementById('lightbox-title');
+                const caption = document.getElementById('lightbox-caption');
+                if (!item || !modal || !img) return;
+
+                img.src = item.src;
+                img.alt = item.title;
+                if (cat) cat.textContent = item.category;
+                if (title) title.textContent = item.title;
+                if (caption) caption.textContent = item.caption || '';
+                modal.classList.remove('hidden');
+            };
+
+            window.closeGalleryLightbox = function() {
+                const modal = document.getElementById('gallery-lightbox-modal');
+                if (modal) modal.classList.add('hidden');
+            };
+
+            window.deleteGalleryItem = function(itemId) {
+                galleryItems = galleryItems.filter(x => x.id !== itemId);
+                saveGalleryItems();
+                renderGallery();
+                showToast('Item galeri dihapus');
+            };
+
+            window.clearGalleryItems = function() {
+                galleryItems = [];
+                saveGalleryItems();
+                renderGallery();
+                showToast('Semua item galeri dihapus');
+            };
+
+            function renderGallery() {
+                if (!galleryGrid) return;
+                if (galleryCountLabel) {
+                    galleryCountLabel.textContent = `${galleryItems.length} item tersimpan`;
+                }
+
+                const filtered = activeGalleryFilter === 'all'
+                    ? galleryItems
+                    : galleryItems.filter(item => item.category === activeGalleryFilter);
+
+                if (!filtered.length) {
+                    galleryGrid.innerHTML = '';
+                    if (galleryEmptyState) galleryEmptyState.classList.remove('hidden');
+                    return;
+                }
+
+                if (galleryEmptyState) galleryEmptyState.classList.add('hidden');
+                galleryGrid.innerHTML = filtered.map(item => `
+                    <div class="glass rounded-3xl overflow-hidden flex flex-col justify-between">
+                        <div onclick="openGalleryLightbox('${escapeHtmlText(item.id)}')" class="cursor-pointer overflow-hidden bg-slate-950/50">
+                            <img src="${item.src}" alt="${escapeHtmlText(item.title)}" class="w-full h-48 object-cover hover:scale-105 transition duration-300">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-3 py-0.5 rounded-full glass text-[11px] text-sky-300">${escapeHtmlText(item.category)}</span>
+                                    <button type="button" onclick="deleteGalleryItem('${escapeHtmlText(item.id)}')" title="Hapus item" class="text-xs text-rose-300 hover:text-rose-200">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                                <h3 class="text-base font-semibold text-white mb-1">${escapeHtmlText(item.title)}</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtmlText(item.caption || 'Koleksi unggahan portofolio')}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeGalleryFilter = btn.dataset.galleryFilter || 'all';
+                    document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                        const isActive = b === btn;
+                        b.className = isActive
+                            ? 'gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-500/25 border border-sky-400/50 text-sky-200 transition'
+                            : 'gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-200 hover:bg-white/15 transition';
+                    });
+                    renderGallery();
+                });
+            });
+
+            if (galleryFileInput) {
+                galleryFileInput.addEventListener('change', (e) => {
+                    const files = Array.from(e.target.files || []);
+                    if (!files.length) return;
+
+                    const chosenCategory = (galleryCategorySelect && galleryCategorySelect.value) || 'Hasil Website';
+                    const customTitle = (galleryTitleInput && galleryTitleInput.value.trim()) || '';
+                    const customCaption = (galleryCaptionInput && galleryCaptionInput.value.trim()) || '';
+
+                    let processed = 0;
+                    files.forEach((file, idx) => {
+                        const reader = new FileReader();
+                        reader.onload = (ev) => {
+                            const dataUrl = ev.target && ev.target.result;
+                            if (typeof dataUrl === 'string') {
+                                const cleanBaseName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+                                const itemTitle = customTitle
+                                    ? (files.length > 1 ? `${customTitle} (${idx + 1})` : customTitle)
+                                    : (cleanBaseName || `Unggahan ${idx + 1}`);
+
+                                galleryItems.unshift({
+                                    id: `gal-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`,
+                                    title: itemTitle,
+                                    category: chosenCategory,
+                                    caption: customCaption || `File: ${file.name}`,
+                                    src: dataUrl
+                                });
+                            }
+                            processed++;
+                            if (processed === files.length) {
+                                saveGalleryItems();
+                                renderGallery();
+                                if (galleryTitleInput) galleryTitleInput.value = '';
+                                if (galleryCaptionInput) galleryCaptionInput.value = '';
+                                galleryFileInput.value = '';
+                                showHackerPhotoToast('galeri_portofolio', `${files.length}_file_${chosenCategory.toLowerCase().replace(/\s+/g, '_')}`);
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    });
+                });
+            }
+
+            loadGalleryItems();
+            renderGallery();
+
+            // Fitur Ganti & Atur Foto Profil (tersimpan lokal di browser)
+            const DEFAULT_PROFILE_SRC = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23bg)'/%3E%3Ccircle cx='200' cy='155' r='64' fill='%2338bdf8' fill-opacity='0.28' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M88 345 C98 255, 302 255, 312 345 Z' fill='%23818cf8' fill-opacity='0.28' stroke='%23818cf8' stroke-width='3'/%3E%3Ctext x='200' y='382' text-anchor='middle' fill='%23e2e8f0' font-family='Inter,sans-serif' font-size='22' font-weight='700'%3EBM%3C/text%3E%3C/svg%3E";
+            const PROFILE_STORAGE_KEY = 'bm_custom_profile_v1';
+            const profileImg = document.getElementById('profile-photo-img');
+            const profileUploadInput = document.getElementById('profile-upload-input');
+            const profileZoomRange = document.getElementById('profile-zoom-range');
+            const profilePosRange = document.getElementById('profile-pos-range');
+            const profileZoomLabel = document.getElementById('profile-zoom-label');
+            const profilePosLabel = document.getElementById('profile-pos-label');
+            const profileStatusText = document.getElementById('profile-status-text');
+
+            let profileState = {
+                src: DEFAULT_PROFILE_SRC,
+                zoom: 100,
+                posY: 50
+            };
+
+            function describeVerticalPos(val) {
+                if (val <= 25) return 'Atas';
+                if (val >= 75) return 'Bawah';
+                return 'Tengah';
+            }
+
+            function renderProfilePhoto() {
+                if (!profileImg) return;
+                profileImg.src = profileState.src || DEFAULT_PROFILE_SRC;
+                profileImg.style.objectPosition = `50% ${profileState.posY}%`;
+                profileImg.style.transform = `scale(${profileState.zoom / 100})`;
+                if (profileZoomRange) profileZoomRange.value = String(profileState.zoom);
+                if (profilePosRange) profilePosRange.value = String(profileState.posY);
+                if (profileZoomLabel) profileZoomLabel.textContent = `${profileState.zoom}%`;
+                if (profilePosLabel) profilePosLabel.textContent = describeVerticalPos(profileState.posY);
+            }
+
+            function saveProfilePhotoState() {
+                try {
+                    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileState));
+                    if (profileStatusText) profileStatusText.textContent = 'Foto profil tersimpan di browser ini.';
+                } catch (_) {
+                    if (profileStatusText) profileStatusText.textContent = 'Foto aktif untuk sesi ini (ukuran file besar).';
+                }
+            }
+
+            window.openProfilePhotoPicker = function() {
+                navigateToPage('tentang');
+                setTimeout(() => {
+                    if (profileUploadInput) profileUploadInput.click();
+                }, 220);
+            };
+
+            window.resetProfilePhoto = function() {
+                profileState = {
+                    src: DEFAULT_PROFILE_SRC,
+                    zoom: 100,
+                    posY: 50
+                };
+                try {
+                    localStorage.removeItem(PROFILE_STORAGE_KEY);
+                } catch (_) {}
+                renderProfilePhoto();
+                if (profileStatusText) profileStatusText.textContent = 'Menggunakan foto profil bawaan.';
+                showToast('Foto profil dikembalikan ke bawaan');
+            };
+
+            try {
+                const rawProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (rawProfile) {
+                    const parsedProfile = JSON.parse(rawProfile);
+                    if (parsedProfile && typeof parsedProfile === 'object') {
+                        profileState = {
+                            src: parsedProfile.src || DEFAULT_PROFILE_SRC,
+                            zoom: Number(parsedProfile.zoom) || 100,
+                            posY: typeof parsedProfile.posY === 'number' ? parsedProfile.posY : 50
+                        };
+                    }
+                }
+            } catch (_) {}
+            renderProfilePhoto();
+
+            if (profileUploadInput) {
+                profileUploadInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const dataUrl = ev.target && ev.target.result;
+                        if (typeof dataUrl === 'string') {
+                            profileState.src = dataUrl;
+                            profileState.zoom = 100;
+                            profileState.posY = 50;
+                            renderProfilePhoto();
+                            saveProfilePhotoState();
+                            showHackerPhotoToast('foto_profil', file.name);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            if (profileZoomRange) {
+                profileZoomRange.addEventListener('input', (e) => {
+                    profileState.zoom = Number(e.target.value) || 100;
+                    renderProfilePhoto();
+                    saveProfilePhotoState();
+                });
+            }
+
+            if (profilePosRange) {
+                profilePosRange.addEventListener('input', (e) => {
+                    profileState.posY = Number(e.target.value);
+                    renderProfilePhoto();
+                    saveProfilePhotoState();
+                });
+            }
+
+            // Cek ketersediaan file foto lokal & dukung ganti foto latar dari perangkat
+            const bgUploadInput = document.getElementById('bg-upload-input');
+            const bgStorageKey = 'bm_custom_bg_dataurl_v1';
+
+            const applyBackgroundImage = (src) => {
+                if (!src) return;
+                document.body.style.backgroundImage = `url("${src}")`;
+                document.body.style.backgroundPosition = 'center center';
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundRepeat = 'no-repeat';
+                document.body.style.backgroundAttachment = 'fixed';
+            };
+
+            try {
+                const savedBg = localStorage.getItem(bgStorageKey);
+                if (savedBg) {
+                    applyBackgroundImage(savedBg);
+                } else {
+                    const probeImg = new Image();
+                    probeImg.onload = () => {
+                        applyBackgroundImage('1000017907.jpg');
+                    };
+                    probeImg.onerror = () => {
+                        showToast('File 1000017907.jpg belum terbaca di preview; gunakan "Ganti Foto Latar" untuk memilih foto.');
+                    };
+                    probeImg.src = '1000017907.jpg';
+                }
+            } catch (_) {}
+
+            if (bgUploadInput) {
+                bgUploadInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const dataUrl = ev.target && ev.target.result;
+                        if (typeof dataUrl === 'string') {
+                            applyBackgroundImage(dataUrl);
+                            try {
+                                localStorage.setItem(bgStorageKey, dataUrl);
+                            } catch (_) {}
+                            showHackerPhotoToast('foto_latar', file.name);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            const calcPkg = document.getElementById('calc-package');
+            if (calcPkg) {
+                calcPkg.addEventListener('change', updateProjectCalculator);
+                document.querySelectorAll('.calc-addon').forEach(cb => {
+                    cb.addEventListener('change', updateProjectCalculator);
+                });
+                updateProjectCalculator();
+            }
+
+            const initialHash = window.location.hash.replace('#', '');
+            if (initialHash && document.getElementById(initialHash)) {
+                navigateToPage(initialHash, true);
+            }
+
+            runGlassShatterAnimation();
+        });
+
+        // Efek Gulir Halus (Smooth Wheel Scrolling) untuk Desktop
+        let isSmoothScrolling = false;
+        let targetScrollY = window.scrollY;
+
+        window.addEventListener('wheel', (e) => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+            e.preventDefault();
+
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            targetScrollY = Math.max(0, Math.min(maxScroll, targetScrollY + e.deltaY * 1.1));
+
+            if (!isSmoothScrolling) {
+                isSmoothScrolling = true;
+                requestAnimationFrame(smoothScrollStep);
+            }
+        }, { passive: false });
+
+        function smoothScrollStep() {
+            const currentY = window.scrollY;
+            const diff = targetScrollY - currentY;
+
+            if (Math.abs(diff) > 0.5) {
+                window.scrollTo(0, currentY + diff * 0.12);
+                requestAnimationFrame(smoothScrollStep);
+            } else {
+                window.scrollTo(0, targetScrollY);
+                isSmoothScrolling = false;
+            }
+        }
+
+        // Sinkronisasi posisi gulir saat menekan tombol navigasi
+        const originalNavigate = navigateToPage;
+        navigateToPage = function(pageId, skipHashUpdate = false) {
+            originalNavigate(pageId, skipHashUpdate);
+            targetScrollY = 0;
+        };
+    </script>
+</body>
+</html>
+```
